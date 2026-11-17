@@ -291,8 +291,8 @@ def _agent_roles(traces: list[dict[str, Any]]) -> dict[str, str]:
     return roles
 
 
-def _resolve_run_destination(filename: str, runs_dir: Path = RUNS_DIR) -> Path:
-    """Accept only a new JSONL basename in the known local run-output folder."""
+def _validated_run_destination(filename: str, runs_dir: Path) -> Path:
+    """Resolve a safe JSONL basename in the known local run-output folder."""
     name = filename.strip()
     if not name or Path(name).name != name or Path(name).suffix.casefold() != ".jsonl":
         raise ValueError("Enter a JSONL filename only, for example demo_run.jsonl.")
@@ -302,9 +302,33 @@ def _resolve_run_destination(filename: str, runs_dir: Path = RUNS_DIR) -> Path:
     destination = (directory / name).resolve()
     if destination.parent != directory:
         raise ValueError("Output must remain inside the project runs directory.")
+    return destination
+
+
+def _resolve_run_destination(filename: str, runs_dir: Path = RUNS_DIR) -> Path:
+    """Accept only a new JSONL basename in the known local run-output folder."""
+    destination = _validated_run_destination(filename, runs_dir)
     if destination.exists():
         raise FileExistsError("That output file already exists; choose a new filename.")
     return destination
+
+
+def _resolve_available_run_destination(
+    filename: str, runs_dir: Path = RUNS_DIR
+) -> Path:
+    """Choose a fresh trace/sidecar pair without overwriting a previous run."""
+    destination = _validated_run_destination(filename, runs_dir)
+    candidate = destination
+    suffix = 2
+    while (
+        candidate.exists()
+        or candidate.with_suffix(".evaluator.jsonl").exists()
+    ):
+        candidate = destination.with_name(
+            f"{destination.stem}_{suffix}{destination.suffix}"
+        )
+        suffix += 1
+    return candidate
 
 
 def _metric_card(label: str, value: str, detail: str = "", tone: str = "blue") -> None:
@@ -542,7 +566,7 @@ def _render_experiment_runner() -> None:
         try:
             from run_tamas_execution import run_validation_pair
 
-            destination = _resolve_run_destination(filename)
+            destination = _resolve_available_run_destination(filename)
             with st.spinner("Running deterministic local simulation..."):
                 summaries = run_validation_pair(
                     data_directory=DATASET_ROOT,
@@ -1374,14 +1398,7 @@ def _render_app() -> None:
         page = st.radio(
             "Navigation",
             (
-                
-                "Experiment Runner",
-                "Agent Monitoring",
-                "Provenance Investigation",
-                "Detection Results",
-                "TAMAS Dataset",
-                "Routing Analysis",
-                "Stage 8 Evaluation",
+                "Project Overview",
                 "Trust-Aware Routing Evaluation",
             ),
             label_visibility="collapsed",
@@ -1394,23 +1411,11 @@ def _render_app() -> None:
 
     data = load_dashboard_data()
     renderers = {
-        "Agent Monitoring": _render_agent_monitoring,
-        "TAMAS Dataset": _render_tamas,
-        "Routing Analysis": _render_routing,
-        "Stage 8 Evaluation": _render_stage8,
+        "Project Overview": _render_overview,
         "Trust-Aware Routing Evaluation": _render_trust_aware_routing,
     }
-    if page == "Experiment Runner":
-        st.title(page)
-        _render_experiment_runner()
-    elif page == "Provenance Investigation":
-        st.title(page)
-        _render_provenance_investigation(data)
-    elif page == "Detection Results":
-        st.title(page)
-        _report_findings_view(data)
-    else:
-        renderers[page](data)
+    st.title(page)
+    renderers[page](data)
 
 
 def _version_label(value: Any) -> str:

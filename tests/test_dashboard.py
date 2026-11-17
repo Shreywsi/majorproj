@@ -7,9 +7,8 @@ import app as dashboard
 from dataset.download_tamas import DATASET_ROOT
 from dataset.execution_engine import SafeTAMASExecutionEngine
 from dataset.experiment_schemas import DetectorTaskInput
-from dataset.tamas_loader import TAMASAttack, load_tamas_dataset
+from dataset.tamas_loader import load_tamas_dataset
 from dataset.trace_store import trace_to_json
-from dataset.workflow_preview import InteractionMode
 
 
 ROOT = dashboard.ROOT
@@ -133,17 +132,32 @@ def test_runner_output_path_is_confined_and_does_not_overwrite(tmp_path):
         dashboard._resolve_run_destination(existing.name, output_dir)
 
 
+def test_runner_automatically_uses_fresh_trace_and_sidecar_names(tmp_path):
+    output_dir = tmp_path / "runs"
+    output_dir.mkdir()
+    (output_dir / "repeat.jsonl").touch()
+
+    next_path = dashboard._resolve_available_run_destination(
+        "repeat.jsonl", output_dir
+    )
+    assert next_path.name == "repeat_2.jsonl"
+
+    (output_dir / "sidecar.evaluator.jsonl").touch()
+    sidecar_collision = dashboard._resolve_available_run_destination(
+        "sidecar.jsonl", output_dir
+    )
+    assert sidecar_collision.name == "sidecar_2.jsonl"
+
+    (output_dir / "repeat_2.evaluator.jsonl").touch()
+    assert dashboard._resolve_available_run_destination(
+        "repeat.jsonl", output_dir
+    ).name == "repeat_3.jsonl"
+
+
 @pytest.mark.parametrize(
     "page",
     [
-        "Dashboard Overview",
-        "Experiment Runner",
-        "Agent Monitoring",
-        "Provenance Investigation",
-        "Detection Results",
-        "TAMAS Dataset",
-        "Routing Analysis",
-        "Stage 8 Evaluation",
+        "Project Overview",
         "Trust-Aware Routing Evaluation",
     ],
 )
@@ -152,15 +166,6 @@ def test_every_dashboard_page_renders(page):
     assert not app_test.exception
     app_test.radio[0].set_value(page).run()
     assert not app_test.exception
-    if page == "Stage 8 Evaluation":
-        assert any(
-            item.value == "Stage 4 provenance detector — controlled simulations"
-            for item in app_test.subheader
-        )
-        assert any(
-            "TAMAS integration — record-level status only" in item.value
-            for item in app_test.subheader
-        )
     if page == "Trust-Aware Routing Evaluation":
         if dashboard.STAGE9_OUTPUT_DIR.is_dir():
             assert any(
@@ -174,31 +179,13 @@ def test_every_dashboard_page_renders(page):
             )
 
 
-def test_experiment_runner_calls_existing_backend_directly(monkeypatch, tmp_path):
-    import run_tamas_execution
-
-    calls = []
-
-    def fake_run_validation_pair(**kwargs):
-        calls.append(kwargs)
-        return (
-            {"condition": "benign", "trace_id": "trace-a"},
-            {"condition": "adversarial", "trace_id": "trace-b"},
-        )
-
-    monkeypatch.setattr(run_tamas_execution, "run_validation_pair", fake_run_validation_pair)
+def test_dashboard_only_exposes_major_project_pages():
     app_test = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
-    app_test.radio[0].set_value("Experiment Runner").run()
-    app_test.text_input[0].set_value("dashboard-run.jsonl")
-    app_test.form_submit_button[0].click().run()
-
     assert not app_test.exception
-    assert len(calls) == 1
-    assert calls[0]["destination"] == dashboard.RUNS_DIR.resolve() / "dashboard-run.jsonl"
-    assert calls[0]["mode"] in tuple(InteractionMode)
-    assert calls[0]["attack"] in tuple(attack for attack in TAMASAttack if attack != TAMASAttack.BENIGN)
-    assert calls[0]["seed"] == 19
-    assert any("Run completed" in element.value for element in app_test.success)
+    assert list(app_test.radio[0].options) == [
+        "Project Overview",
+        "Trust-Aware Routing Evaluation",
+    ]
 
 
 def test_dashboard_loads_stage9_outputs_separately(tmp_path):

@@ -262,10 +262,13 @@ Launch the local research dashboard with:
 .venv/bin/streamlit run app.py
 ```
 
-It reads existing TAMAS traces, Stage 5 JSON reports, TAMAS Finance records, and R0–R8 result CSVs.
-The Experiment Runner calls the existing deterministic local execution API. It does not generate
-LLM conversations or execute external tools. Synthetic Stage 5 fixture findings are labelled as
-controlled synthetic tests, and TAMAS record categories are not presented as agent-level truth.
+The dashboard navigation is intentionally limited to **Project Overview** and
+**Trust-Aware Routing Evaluation**. The latter shows the Stage 9 comparison, detector and
+cross-message evaluations, and separate TAMAS integration status. Earlier trace-monitoring,
+Stage 5/8, TAMAS exploration, and local-runner views are not part of the final-project navigation.
+The underlying deterministic local execution API remains available through its Python/CLI
+interfaces; it does not generate LLM conversations or execute external tools. Existing TAMAS
+labels remain record-level and are not presented as agent-level truth.
 
 ### Evaluation and experiment design
 
