@@ -159,6 +159,7 @@ def test_runner_automatically_uses_fresh_trace_and_sidecar_names(tmp_path):
     [
         "Project Overview",
         "Trust-Aware Routing Evaluation",
+        "Detection Results",
     ],
 )
 def test_every_dashboard_page_renders(page):
@@ -185,6 +186,7 @@ def test_dashboard_only_exposes_major_project_pages():
     assert list(app_test.radio[0].options) == [
         "Project Overview",
         "Trust-Aware Routing Evaluation",
+        "Detection Results",
     ]
 
 

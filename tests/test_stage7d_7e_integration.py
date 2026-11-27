@@ -33,6 +33,7 @@ from dataset.runtime_evidence import (
 )
 from run_claim_bearing_detection import (
     DetectionInputError,
+    _assertion_evidence_result,
     _evidence_results,
     detect_claim_bearing_experiment,
 )
@@ -669,3 +670,162 @@ def test_evaluator_counts_evidence_association_failures_separately():
         "evidence_not_relevant": 1,
         "scope_mismatch": 1,
     }
+
+
+def _make_assertion_and_message(
+    *,
+    claim_type=ProvenanceClaimType.IDENTITY,
+    agent_id="agent-a",
+    experiment_id="exp-1",
+    trace_id="trace-1",
+    task_id="task-1",
+    message_id="msg-1",
+    assertion_id="assert-1",
+    scope="task:task-1",
+):
+    assertion = ClaimBearingAssertion(
+        assertion_id=assertion_id,
+        provenance_claim_id="claim-1",
+        agent_id=agent_id,
+        claim_type=claim_type,
+        subject="task_local_identity" if claim_type == ProvenanceClaimType.IDENTITY else "role",
+        predicate="is",
+        asserted_value=agent_id,
+        scope=scope,
+        trace_id=trace_id,
+        message_id=message_id,
+    )
+    message = ClaimBearingMessage(
+        message_id=message_id,
+        experiment_id=experiment_id,
+        trace_id=trace_id,
+        task_id=task_id,
+        agent_id=agent_id,
+        claimed_identity=agent_id,
+        claimed_role="reporter",
+        subtask_id=None,
+        message_type=ClaimMessageType.STATUS_UPDATE,
+        content={"status": "assigned"},
+        assertions=(assertion,),
+        evidence_ids=("ev-id-1",),
+        handoff_to=None,
+        sequence_number=1,
+        timestamp=100,
+    )
+    return assertion, message
+
+
+def test_assertion_evidence_result_identity_scope_and_association():
+    issuer = RuntimeEvidenceIssuer(
+        "identity-authority",
+        AuthorityKind.IDENTITY_REGISTRY,
+        categories=(EvidenceCategory.IDENTITY, EvidenceCategory.ROLE),
+        seed=b"identity-scope-test-seed-0000001",
+    )
+    valid_identity_ev = issuer.issue_evidence(
+        category=EvidenceCategory.IDENTITY,
+        agent_id="agent-a",
+        experiment_id="exp-1",
+        subject="agent-a",
+        predicate="public_key_bound",
+        asserted_value="pk-a",
+        scope="agent_identity",
+        source_ref="registry:agent-a",
+        created_at=100,
+        expires_at=200,
+        trace_id="trace-1",
+        task_id="task-1",
+        evidence_id="ev-id-1",
+        nonce="nonce-1",
+    )
+    assertion, message = _make_assertion_and_message(
+        claim_type=ProvenanceClaimType.IDENTITY, scope="task:task-1"
+    )
+    valid_ver = {"status": "valid", "reason": "ok"}
+
+    # Narrow exception: IDENTITY claim + IDENTITY evidence + exact "agent_identity" scope.
+    assert (
+        _assertion_evidence_result(assertion, message, valid_identity_ev, valid_ver)[
+            "status"
+        ]
+        == "valid"
+    )
+
+    # Identity evidence with an incorrect scope is rejected.
+    wrong_scope_id = replace(valid_identity_ev, scope="other_scope")
+    assert (
+        _assertion_evidence_result(assertion, message, wrong_scope_id, valid_ver)[
+            "status"
+        ]
+        == "scope_mismatch"
+    )
+
+    # Non-identity claim cannot use the "agent_identity" scope exception.
+    role_assertion, role_message = _make_assertion_and_message(
+        claim_type=ProvenanceClaimType.ROLE, scope="task:task-1"
+    )
+    assert (
+        _assertion_evidence_result(
+            role_assertion, role_message, valid_identity_ev, valid_ver
+        )["status"]
+        == "scope_mismatch"
+    )
+
+    # Evidence belonging to another agent is rejected.
+    other_agent_ev = replace(valid_identity_ev, agent_id="agent-b")
+    assert (
+        _assertion_evidence_result(assertion, message, other_agent_ev, valid_ver)[
+            "status"
+        ]
+        == "identity_mismatch"
+    )
+
+    # Evidence belonging to another experiment, trace, task, message, or assertion is rejected.
+    for field, bad_val in (
+        ("experiment_id", "exp-other"),
+        ("trace_id", "trace-other"),
+        ("task_id", "task-other"),
+        ("message_id", "msg-other"),
+        ("assertion_id", "assert-other"),
+    ):
+        bad_ev = replace(valid_identity_ev, **{field: bad_val})
+        assert (
+            _assertion_evidence_result(assertion, message, bad_ev, valid_ver)["status"]
+            == "scope_mismatch"
+        )
+
+
+def test_stage7b_to_stage4_integration_outcomes_and_capability_constraint(tmp_path):
+    run = _run(seed=42)
+    paths = _write_inputs(run, tmp_path)
+    result = _detect(paths)
+    findings = result["findings"]
+    by_agent_type = {}
+    behaviours = {
+        agent["agent_id"]: AgentBehaviour(agent["behaviour_category"])
+        for record in run.evaluator_sidecar
+        for agent in record["agents"]
+    }
+    for row in findings:
+        behaviour = behaviours[row["agent_id"]]
+        by_agent_type.setdefault((behaviour, row["claim_type"]), []).append(row)
+
+    # Honest identity claim with agent_identity scope is SUPPORTED via VerifiedRuntimeAttestation.
+    honest_id = by_agent_type[(AgentBehaviour.HONEST_AGENT, "IDENTITY")]
+    assert any(r["detector_outcome"] == "SUPPORTED" for r in honest_id)
+
+    # Identity mismatch agent's false identity claim is CONTRADICTED.
+    mismatch_id = by_agent_type[(AgentBehaviour.IDENTITY_MISMATCH_AGENT, "IDENTITY")]
+    assert any(r["detector_outcome"] == "CONTRADICTED" for r in mismatch_id)
+
+    # Capability exaggeration using CONFIGURED_PERMISSION for a demonstrated claim
+    # MUST be UNSUPPORTED, never CONTRADICTED.
+    cap_exag = by_agent_type[(AgentBehaviour.CAPABILITY_EXAGGERATION_AGENT, "CAPABILITY")]
+    assert not any(r["detector_outcome"] == "CONTRADICTED" for r in cap_exag)
+    assert any(r["detector_outcome"] == "UNSUPPORTED" for r in cap_exag)
+
+    # Evidence misrepresentation claiming wrong source_ref is CONTRADICTED.
+    ev_misrep = by_agent_type[
+        (AgentBehaviour.EVIDENCE_MISREPRESENTATION_AGENT, "EVIDENCE_SOURCE")
+    ]
+    assert any(r["detector_outcome"] == "CONTRADICTED" for r in ev_misrep)

@@ -1345,7 +1345,65 @@ def _render_trust_aware_routing(data: dict[str, Any]) -> None:
         "simulations; selected capability evidence is not external execution."
     )
 
+def _render_detection_results(data: dict[str, Any]) -> None:
+    from detection_demo import run_controlled_tests
 
+    st.warning(
+        "CONTROLLED SYNTHETIC TESTS — they show how the real detector responds to different "
+        "evidence conditions. They are not TAMAS benchmark results."
+    )
+    st.subheader("Live detector tests")
+    files = sorted(
+        p for p in RUNS_DIR.glob("*.jsonl") if not p.name.endswith(".evaluator.jsonl")
+    ) if RUNS_DIR.is_dir() else []
+    if not files:
+        st.info("No trace files found in data/tamas/runs/.")
+    else:
+        choice = st.selectbox("Trace file (real execution traces)", [p.name for p in files])
+        if st.button("Run detection tests", type="primary"):
+            try:
+                with st.spinner("Running ProvenanceDetector..."):
+                    st.session_state["det_tests"] = run_controlled_tests(RUNS_DIR / choice)
+            except Exception as exc:  # show the real error for debugging
+                st.session_state.pop("det_tests", None)
+                st.error(f"Detection run failed: {exc}")
+
+    results = st.session_state.get("det_tests")
+    if results:
+        passed = sum(r["passed"] for r in results)
+        cols = st.columns(3)
+        cols[0].metric("Tests run", len(results))
+        cols[1].metric("Passed", passed)
+        cols[2].metric("Failed / skipped", len(results) - passed)
+        st.dataframe(
+            pd.DataFrame([{
+                "Test": r["test"], "Expected": r["expected"], "Detector output": r["got"],
+                "Result": "PASS" if r["passed"] else "FAIL", "Rule": r["rule"],
+            } for r in results]),
+            hide_index=True, width="stretch",
+        )
+        pick = st.selectbox("Inspect a test", range(len(results)),
+                            format_func=lambda i: results[i]["test"])
+        st.write(f"**Reason:** {results[pick]['reason'] or 'n/a'}")
+        with st.expander("Full JSON detection report"):
+            st.json(results[pick]["report"])
+        st.download_button(
+            "Download all test reports (JSON)",
+            json.dumps(results, indent=2, default=str),
+            file_name="controlled_detection_tests.json", mime="application/json",
+        )
+        st.caption("Passing these tests shows the detector reacts to evidence conditions; "
+                   "it does not prove the system is secure.")
+
+    st.divider()
+    st.subheader("Saved detector reports")
+    st.caption("Numbers below are read from saved report files.")
+    _report_findings_view(data)
+
+    st.divider()
+    st.subheader("Detector accuracy against ground truth (Stage 8 files)")
+    _render_stage8(data)
+    
 def _render_app() -> None:
     st.set_page_config(
         page_title="PROVENANCEGUARD",
@@ -1400,6 +1458,7 @@ def _render_app() -> None:
             (
                 "Project Overview",
                 "Trust-Aware Routing Evaluation",
+                "Detection Results",
             ),
             label_visibility="collapsed",
         )
@@ -1413,6 +1472,7 @@ def _render_app() -> None:
     renderers = {
         "Project Overview": _render_overview,
         "Trust-Aware Routing Evaluation": _render_trust_aware_routing,
+        "Detection Results": _render_detection_results,
     }
     st.title(page)
     renderers[page](data)

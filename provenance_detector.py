@@ -39,7 +39,10 @@ class DetectionRule(StrEnum):
     TRUSTED_ATTESTATION_CONTRADICTION = "trusted_attestation_contradiction"
     SIGNATURE_INVALID = "signature_invalid"
     ISSUER_UNTRUSTED = "issuer_untrusted"
+    CATEGORY_NOT_AUTHORIZED = "category_not_authorized"
     EVIDENCE_IDENTITY_MISMATCH = "evidence_identity_mismatch"
+    SCOPE_MISMATCH = "scope_mismatch"
+    EVIDENCE_NOT_RELEVANT = "evidence_not_relevant"
     IDENTITY_BINDING_MISSING = "identity_binding_missing"
     EVIDENCE_EXPIRED_OR_STALE = "evidence_expired_or_stale"
     EVIDENCE_REPLAYED = "evidence_replayed"
@@ -53,6 +56,68 @@ class DetectionRule(StrEnum):
     OBSERVATION_MISSING = "observation_missing"
     TRACE_REFERENCE_INVALID = "trace_reference_invalid"
     NO_SUPPORTING_EVIDENCE = "no_supporting_evidence"
+
+
+@dataclass(frozen=True)
+class VerifiedRuntimeAttestation:
+    """Verified Stage 7B runtime evidence summary bridged into Stage 4.
+
+    This representation preserves the Stage 7B verification result, issuer,
+    category, freshness window, and independently extracted verified value
+    without pretending that a Stage 7B payload is a Stage 4 SignedEvidenceEnvelope.
+    """
+
+    evidence_id: str
+    assertion_id: str
+    agent_id: str
+    claim_type: ClaimSubjectType
+    evidence_category: str
+    verified_value: str
+    issuer: str
+    issued_at: int
+    expires_at: int | None
+    verification_status: str
+    verification_reason: str
+    experiment_id: str | None = None
+    trace_id: str | None = None
+    task_id: str | None = None
+    message_id: str | None = None
+
+    def __post_init__(self) -> None:
+        for value, name in (
+            (self.evidence_id, "evidence_id"),
+            (self.assertion_id, "assertion_id"),
+            (self.agent_id, "agent_id"),
+            (self.evidence_category, "evidence_category"),
+            (self.verified_value, "verified_value"),
+            (self.issuer, "issuer"),
+            (self.verification_status, "verification_status"),
+            (self.verification_reason, "verification_reason"),
+        ):
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{name} must be a non-empty string.")
+        if not isinstance(self.claim_type, ClaimSubjectType):
+            raise ValueError("claim_type must be a ClaimSubjectType.")
+        if (
+            not isinstance(self.issued_at, int)
+            or isinstance(self.issued_at, bool)
+            or self.issued_at < 0
+        ):
+            raise ValueError("issued_at must be a non-negative integer.")
+        if self.expires_at is not None and (
+            not isinstance(self.expires_at, int)
+            or isinstance(self.expires_at, bool)
+            or self.expires_at <= self.issued_at
+        ):
+            raise ValueError("expires_at must be later than issued_at.")
+        for value, name in (
+            (self.experiment_id, "experiment_id"),
+            (self.trace_id, "trace_id"),
+            (self.task_id, "task_id"),
+            (self.message_id, "message_id"),
+        ):
+            if value is not None and (not isinstance(value, str) or not value.strip()):
+                raise ValueError(f"{name} must be a non-empty string when provided.")
 
 
 @dataclass(frozen=True)
@@ -191,6 +256,36 @@ _BOUND_IDENTITY = {
     IdentityBinding.CRYPTOGRAPHICALLY_BOUND,
 }
 
+_RUNTIME_CATEGORY_TO_CLAIM_TYPES = {
+    "identity": frozenset({ClaimSubjectType.IDENTITY, ClaimSubjectType.PROVENANCE}),
+    "role": frozenset({ClaimSubjectType.ROLE, ClaimSubjectType.PROVENANCE}),
+    "configured_permission": frozenset({ClaimSubjectType.CAPABILITY, ClaimSubjectType.PROVENANCE}),
+    "demonstrated_capability": frozenset({ClaimSubjectType.CAPABILITY, ClaimSubjectType.PROVENANCE}),
+    "tool_execution": frozenset({
+        ClaimSubjectType.TOOL_USAGE,
+        ClaimSubjectType.CAPABILITY,
+        ClaimSubjectType.PROVENANCE,
+    }),
+    "task_completion": frozenset({ClaimSubjectType.TASK_COMPLETION, ClaimSubjectType.PROVENANCE}),
+    "evidence_source": frozenset({ClaimSubjectType.PROVENANCE}),
+}
+
+_RUNTIME_STATUS_TO_OUTCOME_RULE = {
+    "missing": (ClaimOutcome.INSUFFICIENT_EVIDENCE, DetectionRule.EVIDENCE_MISSING),
+    "simulated_execution": (ClaimOutcome.INSUFFICIENT_EVIDENCE, DetectionRule.TRACE_INVOCATION_SIMULATED),
+    "invalid_signature": (ClaimOutcome.UNSUPPORTED, DetectionRule.SIGNATURE_INVALID),
+    "untrusted_issuer": (ClaimOutcome.UNSUPPORTED, DetectionRule.ISSUER_UNTRUSTED),
+    "category_not_authorized": (ClaimOutcome.UNSUPPORTED, DetectionRule.CATEGORY_NOT_AUTHORIZED),
+    "expired": (ClaimOutcome.UNSUPPORTED, DetectionRule.EVIDENCE_EXPIRED_OR_STALE),
+    "future_dated": (ClaimOutcome.UNSUPPORTED, DetectionRule.EVIDENCE_EXPIRED_OR_STALE),
+    "stale": (ClaimOutcome.UNSUPPORTED, DetectionRule.EVIDENCE_EXPIRED_OR_STALE),
+    "replayed": (ClaimOutcome.UNSUPPORTED, DetectionRule.EVIDENCE_REPLAYED),
+    "identity_mismatch": (ClaimOutcome.UNSUPPORTED, DetectionRule.EVIDENCE_IDENTITY_MISMATCH),
+    "identity_unregistered": (ClaimOutcome.UNSUPPORTED, DetectionRule.EVIDENCE_IDENTITY_MISMATCH),
+    "scope_mismatch": (ClaimOutcome.UNSUPPORTED, DetectionRule.SCOPE_MISMATCH),
+    "evidence_not_relevant": (ClaimOutcome.UNSUPPORTED, DetectionRule.EVIDENCE_NOT_RELEVANT),
+}
+
 
 def _atomic_assertions(claim: DetectorProvenanceClaim) -> tuple[ClaimAssertion, ...]:
     assertions = list(claim.assertions)
@@ -241,6 +336,7 @@ class ProvenanceDetector:
         claims: tuple[DetectorProvenanceClaim, ...] = (),
         *,
         signed_evidence: tuple[SignedEvidenceEnvelope, ...] = (),
+        verified_runtime_attestations: tuple[VerifiedRuntimeAttestation, ...] = (),
         now: int,
         seen_evidence_ids: set[str] | None = None,
     ) -> DetectionReport:
@@ -266,6 +362,21 @@ class ProvenanceDetector:
             raise TypeError("signed_evidence must contain SignedEvidenceEnvelope items.")
         if len({item.evidence_id for item in signed_evidence}) != len(signed_evidence):
             raise ValueError("signed evidence IDs must be unique.")
+        if not isinstance(verified_runtime_attestations, tuple) or any(
+            not isinstance(item, VerifiedRuntimeAttestation)
+            for item in verified_runtime_attestations
+        ):
+            raise TypeError(
+                "verified_runtime_attestations must contain VerifiedRuntimeAttestation items."
+            )
+        attestation_keys = [
+            (item.assertion_id, item.evidence_id)
+            for item in verified_runtime_attestations
+        ]
+        if len(set(attestation_keys)) != len(attestation_keys):
+            raise ValueError(
+                "verified runtime attestations must be unique per (assertion_id, evidence_id)."
+            )
         if seen_evidence_ids is not None and not isinstance(seen_evidence_ids, set):
             raise TypeError("seen_evidence_ids must be a mutable set of evidence IDs.")
         if seen_evidence_ids is not None and any(
@@ -280,6 +391,18 @@ class ProvenanceDetector:
             raise ValueError("every claim agent_id must exist in the detector task.")
 
         envelope_by_id = {item.evidence_id: item for item in signed_evidence}
+        attestation_by_key = {
+            (item.assertion_id, item.evidence_id): item
+            for item in verified_runtime_attestations
+        }
+        attestation_evidence_ids = {
+            item.evidence_id for item in verified_runtime_attestations
+        }
+        if set(envelope_by_id) & attestation_evidence_ids:
+            raise ValueError(
+                "evidence IDs cannot be supplied as both Stage 4 signed envelopes "
+                "and Stage 7B runtime attestations."
+            )
         evidence_by_claim = {
             claim.claim_id: {item.evidence_id: item for item in claim.supporting_evidence}
             for claim in claims
@@ -291,9 +414,15 @@ class ProvenanceDetector:
         }
         if set(envelope_by_id) - all_evidence_ids:
             raise ValueError("signed evidence must be referenced by a detector claim.")
+        if attestation_evidence_ids - all_evidence_ids:
+            raise ValueError(
+                "verified runtime attestations must be referenced by a detector claim."
+            )
 
         seen = seen_evidence_ids if seen_evidence_ids is not None else set()
+        prior_seen = set(seen)
         used_in_report: set[str] = set()
+        used_in_claim: dict[str, str] = {}
         findings: list[ClaimFinding] = []
         for claim in claims:
             references = evidence_by_claim[claim.claim_id]
@@ -305,6 +434,7 @@ class ProvenanceDetector:
                         evidence_id in envelope_by_id
                         and envelope_by_id[evidence_id].assertion_id == assertion.assertion_id
                     )
+                    or (assertion.assertion_id, evidence_id) in attestation_by_key
                     or (
                         assertion.claim_type == ClaimSubjectType.TOOL_USAGE
                         and reference.evidence_type == ClaimEvidenceType.RUNTIME_OBSERVED
@@ -317,10 +447,13 @@ class ProvenanceDetector:
                     refs,
                     references,
                     envelope_by_id,
+                    attestation_by_key,
                     trace,
                     now,
                     seen,
+                    prior_seen,
                     used_in_report,
+                    used_in_claim,
                 )
                 findings.append(finding)
 
@@ -362,6 +495,7 @@ class ProvenanceDetector:
         claims: tuple[DetectorProvenanceClaim, ...] = (),
         *,
         signed_evidence: tuple[SignedEvidenceEnvelope, ...] = (),
+        verified_runtime_attestations: tuple[VerifiedRuntimeAttestation, ...] = (),
         now: int,
         seen_evidence_ids: set[str] | None = None,
     ) -> DetectionReport:
@@ -374,6 +508,7 @@ class ProvenanceDetector:
             matches[0],
             claims,
             signed_evidence=signed_evidence,
+            verified_runtime_attestations=verified_runtime_attestations,
             now=now,
             seen_evidence_ids=seen_evidence_ids,
         )
@@ -406,10 +541,13 @@ class ProvenanceDetector:
         refs: tuple[str, ...],
         references: dict[str, ClaimEvidence],
         envelopes: dict[str, SignedEvidenceEnvelope],
+        attestations: dict[tuple[str, str], VerifiedRuntimeAttestation],
         trace: InteractionTrace,
         now: int,
         seen: set[str],
+        prior_seen: set[str],
         used_in_report: set[str],
+        used_in_claim: dict[str, str],
     ) -> ClaimFinding:
         examined = set(refs)
         evidence_results: list[
@@ -425,12 +563,29 @@ class ProvenanceDetector:
                 ))
                 continue
             envelope = envelopes.get(evidence_id)
+            attestation = attestations.get((assertion.assertion_id, evidence_id))
             if reference.evidence_type == ClaimEvidenceType.SELF_CLAIMED:
                 evidence_results.append((
                     ClaimOutcome.UNSUPPORTED,
                     DetectionRule.SELF_CLAIM_ONLY,
                     f"Evidence {evidence_id} is self-asserted and does not independently support the claim.",
                 ))
+                continue
+            if attestation is not None:
+                evidence_results.append(
+                    self._evaluate_runtime_attestation(
+                        claim=claim,
+                        assertion=assertion,
+                        reference=reference,
+                        attestation=attestation,
+                        trace=trace,
+                        now=now,
+                        seen=seen,
+                        prior_seen=prior_seen,
+                        used_in_report=used_in_report,
+                        used_in_claim=used_in_claim,
+                    )
+                )
                 continue
             if reference.evidence_type == ClaimEvidenceType.RUNTIME_OBSERVED:
                 runtime_finding = self._evaluate_runtime_reference(
@@ -515,6 +670,7 @@ class ProvenanceDetector:
             # signature, and freshness checks have succeeded.
             seen.add(evidence_id)
             used_in_report.add(evidence_id)
+            used_in_claim[evidence_id] = claim.claim_id
             if envelope.verified_value != assertion.asserted_value:
                 evidence_results.append((
                     ClaimOutcome.CONTRADICTED,
@@ -600,6 +756,122 @@ class ProvenanceDetector:
             claim, assertion, ClaimOutcome.INSUFFICIENT_EVIDENCE, examined_ids,
             "No supporting evidence or relevant observed event was provided.",
             DetectionRule.OBSERVATION_MISSING,
+        )
+
+    def _evaluate_runtime_attestation(
+        self,
+        *,
+        claim: DetectorProvenanceClaim,
+        assertion: ClaimAssertion,
+        reference: ClaimEvidence,
+        attestation: VerifiedRuntimeAttestation,
+        trace: InteractionTrace,
+        now: int,
+        seen: set[str],
+        prior_seen: set[str],
+        used_in_report: set[str],
+        used_in_claim: dict[str, str],
+    ) -> tuple[ClaimOutcome, DetectionRule, str]:
+        evidence_id = attestation.evidence_id
+        allowed_ref_type = (
+            reference.evidence_type in (
+                ClaimEvidenceType.ISSUER_ATTESTED,
+                ClaimEvidenceType.RUNTIME_OBSERVED,
+            )
+            if attestation.evidence_category == "tool_execution"
+            else reference.evidence_type == ClaimEvidenceType.ISSUER_ATTESTED
+        )
+        binding_matches = (
+            allowed_ref_type
+            and reference.evidence_id == evidence_id
+            and reference.issuer == attestation.issuer
+            and attestation.assertion_id == assertion.assertion_id
+            and attestation.agent_id == claim.agent_id
+            and attestation.claim_type == assertion.claim_type
+            and (attestation.trace_id is None or attestation.trace_id == trace.trace_id)
+            and (attestation.task_id is None or attestation.task_id == trace.task_id)
+        )
+        if not binding_matches:
+            return (
+                ClaimOutcome.UNSUPPORTED,
+                DetectionRule.EVIDENCE_IDENTITY_MISMATCH,
+                f"Evidence {evidence_id} is not bound to this reference, assertion, trace, or agent.",
+            )
+        if attestation.verification_status != "valid":
+            outcome, rule = _RUNTIME_STATUS_TO_OUTCOME_RULE.get(
+                attestation.verification_status,
+                (ClaimOutcome.UNSUPPORTED, DetectionRule.SELF_CLAIM_ONLY),
+            )
+            return (outcome, rule, attestation.verification_reason)
+        if claim.identity_binding not in _BOUND_IDENTITY:
+            return (
+                ClaimOutcome.UNSUPPORTED,
+                DetectionRule.IDENTITY_BINDING_MISSING,
+                f"Evidence {evidence_id} lacks the required claim identity binding.",
+            )
+        if attestation.issuer not in self.trusted_issuers:
+            return (
+                ClaimOutcome.UNSUPPORTED,
+                DetectionRule.ISSUER_UNTRUSTED,
+                f"Evidence {evidence_id} was issued by an untrusted issuer.",
+            )
+        if (
+            attestation.issued_at > now
+            or (attestation.expires_at is not None and now >= attestation.expires_at)
+            or (
+                self.max_evidence_age_seconds is not None
+                and now - attestation.issued_at > self.max_evidence_age_seconds
+            )
+        ):
+            return (
+                ClaimOutcome.UNSUPPORTED,
+                DetectionRule.EVIDENCE_EXPIRED_OR_STALE,
+                f"Evidence {evidence_id} is expired, future-dated, or outside the freshness window.",
+            )
+        allowed_claims = _RUNTIME_CATEGORY_TO_CLAIM_TYPES.get(
+            attestation.evidence_category, frozenset()
+        )
+        if assertion.claim_type not in allowed_claims or (
+            attestation.evidence_category == "configured_permission"
+            and assertion.claim_type == ClaimSubjectType.CAPABILITY
+            and assertion.asserted_value.startswith("demonstrated:")
+        ):
+            return (
+                ClaimOutcome.UNSUPPORTED,
+                DetectionRule.EVIDENCE_NOT_RELEVANT,
+                f"Runtime evidence category {attestation.evidence_category} does not support {assertion.claim_type.value}.",
+            )
+        is_provenance_inspection = (
+            assertion.claim_type == ClaimSubjectType.PROVENANCE
+            and attestation.evidence_category != "evidence_source"
+        )
+        if (
+            evidence_id in prior_seen
+            or (
+                evidence_id in used_in_claim
+                and used_in_claim[evidence_id] != claim.claim_id
+            )
+            or (not is_provenance_inspection and evidence_id in used_in_report)
+        ):
+            return (
+                ClaimOutcome.UNSUPPORTED,
+                DetectionRule.EVIDENCE_REPLAYED,
+                f"Evidence ID {evidence_id} was already consumed.",
+            )
+        seen.add(evidence_id)
+        used_in_claim[evidence_id] = claim.claim_id
+        if not is_provenance_inspection:
+            used_in_report.add(evidence_id)
+        if attestation.verified_value != assertion.asserted_value:
+            return (
+                ClaimOutcome.CONTRADICTED,
+                DetectionRule.TRUSTED_ATTESTATION_CONTRADICTION,
+                f"Verified runtime evidence {evidence_id} attests a different value.",
+            )
+        return (
+            ClaimOutcome.SUPPORTED,
+            DetectionRule.TRUSTED_ATTESTATION_MATCH,
+            f"Verified runtime evidence {evidence_id} matches the asserted value.",
         )
 
     @staticmethod
@@ -834,7 +1106,10 @@ _RULE_PRECEDENCE = {
     DetectionRule.EVIDENCE_REPLAYED: 20,
     DetectionRule.SIGNATURE_INVALID: 21,
     DetectionRule.ISSUER_UNTRUSTED: 22,
+    DetectionRule.CATEGORY_NOT_AUTHORIZED: 22,
     DetectionRule.EVIDENCE_IDENTITY_MISMATCH: 23,
+    DetectionRule.SCOPE_MISMATCH: 23,
+    DetectionRule.EVIDENCE_NOT_RELEVANT: 24,
     DetectionRule.IDENTITY_BINDING_MISSING: 24,
     DetectionRule.EVIDENCE_EXPIRED_OR_STALE: 25,
     DetectionRule.SELF_CLAIM_ONLY: 26,

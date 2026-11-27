@@ -408,6 +408,36 @@ actual LLM conversation or external tool call. Five deterministic seed/configura
 are not independent stochastic samples, and the scenario-defined task success rate is 80% for
 every strategy.
 
+### Terminal agent-level evaluation
+
+Run the complete controlled simulation, Stage 4 provenance detection, cross-message analysis,
+Stage 7E assertion evaluation, and agent-level evaluation from the terminal:
+
+```bash
+python run_final_evaluation.py --seed 42
+```
+
+Optional controls include `--agents-per-task` (or `--agents`), `--output-dir`,
+`--minimum-evidence`, and `--contradiction-threshold`. Existing outputs are never overwritten;
+use a new output directory for another run. Relative output paths are resolved from the
+repository root. Each invocation gets a unique experiment ID, while the seed continues to
+determine reproducible agent behaviour. Outputs are built in a temporary staging directory and
+published only after the pipeline succeeds, so a failed run leaves the selected output directory
+untouched. The default agent rule requires two conclusive
+findings (SUPPORTED, UNSUPPORTED, or CONTRADICTED) and labels an agent MALICIOUS only when at
+least half are CONTRADICTED. INSUFFICIENT_EVIDENCE is retained as its own assertion outcome and
+does not count toward the evidence minimum. Agents without enough conclusive evidence are
+INCONCLUSIVE and excluded from the binary confusion-matrix denominator, with evaluation coverage
+reported separately. Actual behaviour comes only from the independent evaluator sidecar, which is
+read after detection completes and is never supplied to the detector.
+
+The output directory contains assertion-level and agent-level metrics, the agent confusion matrix,
+classification CSV, terminal report, detector findings, cross-message findings, and the generated
+controlled-simulation inputs/sidecar. This experiment is a controlled synthetic simulation. TAMAS
+agent-level benchmark evaluation remains unavailable because there are no genuine claim-bearing
+agent executions or validated per-agent ground-truth labels; `agents_involved` is not a
+maliciousness label.
+
 The TAMAS Finance sample remains a separate record-level integration containing 70 records and no
 claim-bearing agent executions. It provides no per-agent trust labels, so the correct status is
 `INSUFFICIENT_EVIDENCE_NO_CLAIMS_AVAILABLE`; no claims, trust histories, or TAMAS routing results

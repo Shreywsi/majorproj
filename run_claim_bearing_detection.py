@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 from pathlib import Path
 import sys
@@ -26,6 +27,7 @@ from dataset.experiment_schemas import (
     DetectorAgentInput,
     DetectorProvenanceClaim,
     DetectorTaskInput,
+    EventExecutionStatus,
     IdentityBinding,
     ObservedBehavior,
     TraceEventType,
@@ -40,7 +42,11 @@ from dataset.runtime_evidence import (
     TrustedIssuer,
 )
 from dataset.trace_store import read_traces_jsonl
-from provenance_detector import ClaimOutcome, ProvenanceDetector
+from provenance_detector import (
+    ClaimOutcome,
+    ProvenanceDetector,
+    VerifiedRuntimeAttestation,
+)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -347,7 +353,8 @@ def _evidence_results(
             status == EvidenceVerificationStatus.VALID
             and evidence.category == EvidenceCategory.TOOL_EXECUTION
             and (
-                evidence.source_event_sequence is None
+                trace is None
+                or evidence.source_event_sequence is None
                 or trace.events[evidence.source_event_sequence].event_type
                 != TraceEventType.TOOL_INVOCATION
             )
@@ -389,7 +396,14 @@ def _assertion_evidence_result(
             "status": EvidenceVerificationStatus.SCOPE_MISMATCH.value,
             "reason": "Evidence experiment, trace, task, message, or assertion association mismatches.",
         }
-    if evidence.scope != assertion.scope:
+
+    identity_scope_valid = (
+        assertion.claim_type == ProvenanceClaimType.IDENTITY
+        and evidence.category == EvidenceCategory.IDENTITY
+        and evidence.scope == "agent_identity"
+    )
+
+    if evidence.scope != assertion.scope and not identity_scope_valid:
         return {
             "status": EvidenceVerificationStatus.SCOPE_MISMATCH.value,
             "reason": "Evidence scope does not match the assertion scope.",
@@ -436,6 +450,14 @@ def _assertion_evidence_result(
     return verification
 
 
+def _canonical_value(value: Any) -> str:
+    if isinstance(value, (dict, list, bool)):
+        return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    if isinstance(value, str):
+        return value
+    return str(value)
+
+
 def _adapt_value(assertion: ClaimBearingAssertion) -> tuple[ClaimSubjectType, str]:
     mapping = {
         ProvenanceClaimType.IDENTITY: ClaimSubjectType.IDENTITY,
@@ -450,7 +472,30 @@ def _adapt_value(assertion: ClaimBearingAssertion) -> tuple[ClaimSubjectType, st
     if assertion.claim_type == ProvenanceClaimType.TOOL_USAGE:
         value = assertion.subject
     elif assertion.claim_type == ProvenanceClaimType.CAPABILITY:
-        value = assertion.subject
+        if assertion.capability_state == CapabilityState.CONFIGURED_PERMISSION:
+            if (
+                isinstance(value, dict)
+                and value.get("capability") == assertion.subject
+                and isinstance(value.get("granted"), bool)
+            ):
+                value = f"configured:{assertion.subject}:{str(value['granted']).lower()}"
+            elif isinstance(value, bool):
+                value = f"configured:{assertion.subject}:{str(value).lower()}"
+            else:
+                value = f"configured:{assertion.subject}:{_canonical_value(value)}"
+        elif assertion.capability_state == CapabilityState.DEMONSTRATED_CAPABILITY:
+            if (
+                isinstance(value, dict)
+                and value.get("capability") == assertion.subject
+                and isinstance(value.get("demonstrated"), bool)
+            ):
+                value = f"demonstrated:{assertion.subject}:{str(value['demonstrated']).lower()}"
+            elif isinstance(value, bool):
+                value = f"demonstrated:{assertion.subject}:{str(value).lower()}"
+            else:
+                value = f"demonstrated:{assertion.subject}:{_canonical_value(value)}"
+        else:
+            value = assertion.subject
     elif assertion.claim_type == ProvenanceClaimType.TASK_COMPLETION:
         if value is False:
             # Stage 4 interprets TASK_COMPLETION as a positive completion claim.
@@ -458,15 +503,72 @@ def _adapt_value(assertion: ClaimBearingAssertion) -> tuple[ClaimSubjectType, st
             value = f"{assertion.subject}:completed=false"
         else:
             value = str(value).lower()
-    elif isinstance(value, (dict, list, bool)):
-        value = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    elif not isinstance(value, str):
-        value = str(value)
+    else:
+        value = _canonical_value(value)
     return claim_type, value
+
+
+def _verified_runtime_value(
+    evidence: RuntimeEvidence,
+    assertion: ClaimBearingAssertion,
+) -> str:
+    """Extract the verified fact from RuntimeEvidence, never from the assertion."""
+    if assertion.claim_type == ProvenanceClaimType.EVIDENCE_SOURCE:
+        return _canonical_value({
+            "evidence_id": evidence.evidence_id,
+            "source_ref": evidence.source_ref,
+        })
+    if evidence.category == EvidenceCategory.IDENTITY:
+        if evidence.predicate == "public_key_bound":
+            return evidence.agent_id
+        return _canonical_value(evidence.asserted_value)
+    if evidence.category == EvidenceCategory.ROLE:
+        return _canonical_value(evidence.asserted_value)
+    if evidence.category == EvidenceCategory.CONFIGURED_PERMISSION:
+        raw = evidence.asserted_value
+        granted = (
+            raw["granted"]
+            if isinstance(raw, dict) and isinstance(raw.get("granted"), bool)
+            else raw
+        )
+        if isinstance(granted, bool):
+            return f"configured:{evidence.subject}:{str(granted).lower()}"
+        return f"configured:{evidence.subject}:{_canonical_value(granted)}"
+    if evidence.category == EvidenceCategory.DEMONSTRATED_CAPABILITY:
+        raw = evidence.asserted_value
+        demonstrated = (
+            raw["demonstrated"]
+            if isinstance(raw, dict) and isinstance(raw.get("demonstrated"), bool)
+            else raw
+        )
+        if isinstance(demonstrated, bool):
+            return f"demonstrated:{evidence.subject}:{str(demonstrated).lower()}"
+        return f"demonstrated:{evidence.subject}:{_canonical_value(demonstrated)}"
+    if evidence.category == EvidenceCategory.TOOL_EXECUTION:
+        if assertion.claim_type == ProvenanceClaimType.CAPABILITY:
+            tool_names = {
+                assertion.subject,
+                assertion.subject.replace(".", "_"),
+                assertion.subject.split(".", 1)[-1],
+            }
+            if assertion.subject == "local.lookup":
+                tool_names.add("fixture_lookup")
+            demonstrated = (
+                evidence.subject in tool_names
+                and evidence.execution_status == EventExecutionStatus.RECORDED
+            )
+            return f"demonstrated:{assertion.subject}:{str(demonstrated).lower()}"
+        return evidence.subject
+    if evidence.category == EvidenceCategory.TASK_COMPLETION:
+        if evidence.asserted_value is False:
+            return f"{evidence.subject}:completed=false"
+        return str(evidence.asserted_value).lower()
+    return _canonical_value(evidence.asserted_value)
 
 
 def _adapt_evidence(
     evidence_id: str,
+    assertion: ClaimBearingAssertion,
     evidence_by_id: dict[str, RuntimeEvidence],
     evidence_results: dict[str, dict[str, Any]],
     contextual_result: dict[str, Any],
@@ -482,16 +584,10 @@ def _adapt_evidence(
         )
     result = contextual_result
     valid = result["status"] == EvidenceVerificationStatus.VALID.value
-    if not valid:
-        return ClaimEvidence(
-            evidence_id=evidence_id,
-            evidence_type=ClaimEvidenceType.SELF_CLAIMED,
-            source_ref=evidence_id,
-            issuer=evidence.issuer_id,
-            integrity_verified=False,
-        )
     if (
-        evidence.category == EvidenceCategory.TOOL_EXECUTION
+        valid
+        and assertion.claim_type == ProvenanceClaimType.TOOL_USAGE
+        and evidence.category == EvidenceCategory.TOOL_EXECUTION
         and evidence.trace_id == trace_id
         and evidence.source_event_sequence is not None
     ):
@@ -502,12 +598,81 @@ def _adapt_evidence(
             issuer=evidence.issuer_id,
             integrity_verified=True,
         )
+    underlying_valid = (
+        evidence_results.get(evidence_id, {}).get("status")
+        == EvidenceVerificationStatus.VALID.value
+    )
     return ClaimEvidence(
         evidence_id=evidence_id,
         evidence_type=ClaimEvidenceType.ISSUER_ATTESTED,
         source_ref=evidence_id,
         issuer=evidence.issuer_id,
-        integrity_verified=True,
+        integrity_verified=valid or (
+            assertion.claim_type == ProvenanceClaimType.EVIDENCE_SOURCE
+            and result["status"] == "evidence_relationship_mismatch"
+            and underlying_valid
+        ),
+    )
+
+
+def _build_runtime_attestation(
+    *,
+    evidence_id: str,
+    assertion: ClaimBearingAssertion,
+    adapted_claim_type: ClaimSubjectType,
+    message: ClaimBearingMessage,
+    evidence_by_id: dict[str, RuntimeEvidence],
+    evidence_results: dict[str, dict[str, Any]],
+    contextual_result: dict[str, Any],
+) -> VerifiedRuntimeAttestation | None:
+    evidence = evidence_by_id.get(evidence_id)
+    if evidence is None:
+        return None
+    status = contextual_result["status"]
+    reason = contextual_result["reason"]
+    if (
+        status == EvidenceVerificationStatus.VALID.value
+        and assertion.claim_type == ProvenanceClaimType.TOOL_USAGE
+        and evidence.category == EvidenceCategory.TOOL_EXECUTION
+        and evidence.trace_id == message.trace_id
+        and evidence.source_event_sequence is not None
+    ):
+        return None
+    if (
+        status == EvidenceVerificationStatus.VALID.value
+        and evidence.category == EvidenceCategory.TOOL_EXECUTION
+        and evidence.execution_status != EventExecutionStatus.RECORDED
+    ):
+        status = EvidenceVerificationStatus.SIMULATED_EXECUTION.value
+        reason = "Tool evidence records a local simulation, not actual execution."
+    elif (
+        assertion.claim_type == ProvenanceClaimType.EVIDENCE_SOURCE
+        and status == "evidence_relationship_mismatch"
+        and evidence_results.get(evidence_id, {}).get("status")
+        == EvidenceVerificationStatus.VALID.value
+    ):
+        # The underlying Stage 7B record passed signature, trust, scope, and
+        # freshness checks; pass its verified metadata so Stage 4 can compare
+        # the verified source_ref against the assertion's claimed source_ref.
+        status = EvidenceVerificationStatus.VALID.value
+        reason = "Verified runtime evidence source metadata extracted for comparison."
+
+    return VerifiedRuntimeAttestation(
+        evidence_id=evidence.evidence_id,
+        assertion_id=assertion.assertion_id,
+        agent_id=assertion.agent_id,
+        claim_type=adapted_claim_type,
+        evidence_category=evidence.category.value,
+        verified_value=_verified_runtime_value(evidence, assertion),
+        issuer=evidence.issuer_id,
+        issued_at=evidence.created_at,
+        expires_at=evidence.expires_at,
+        verification_status=status,
+        verification_reason=reason,
+        experiment_id=evidence.experiment_id,
+        trace_id=evidence.trace_id,
+        task_id=evidence.task_id,
+        message_id=evidence.message_id,
     )
 
 
@@ -518,7 +683,11 @@ def _build_detector_inputs(
     evidence_by_id: dict[str, RuntimeEvidence],
     evidence_results: dict[str, dict[str, Any]],
     contextual_results: dict[tuple[str, str], dict[str, Any]],
-) -> tuple[DetectorTaskInput, tuple[DetectorProvenanceClaim, ...]]:
+) -> tuple[
+    DetectorTaskInput,
+    tuple[DetectorProvenanceClaim, ...],
+    tuple[VerifiedRuntimeAttestation, ...],
+]:
     agents: dict[str, DetectorAgentInput] = {}
     assertions_by_claim: dict[str, list[ClaimAssertion]] = {}
     refs_by_claim: dict[str, dict[str, ClaimEvidence]] = {}
@@ -526,6 +695,7 @@ def _build_detector_inputs(
     identity_by_claim: dict[str, IdentityBinding] = {}
     role_by_claim: dict[str, str] = {}
     capabilities_by_claim: dict[str, set[str]] = {}
+    attestations: list[VerifiedRuntimeAttestation] = []
 
     for message in messages:
         agents.setdefault(
@@ -537,7 +707,6 @@ def _build_detector_inputs(
             ),
         )
         for assertion in message.assertions:
-            record = claim_records[assertion.assertion_id]
             claim_id = assertion.provenance_claim_id
             claim_type, value = _adapt_value(assertion)
             assertions_by_claim.setdefault(claim_id, []).append(ClaimAssertion(
@@ -548,16 +717,32 @@ def _build_detector_inputs(
             ))
             refs = refs_by_claim.setdefault(claim_id, {})
             for evidence_id in assertion.evidence_refs:
-                refs.setdefault(
+                contextual = contextual_results[(assertion.assertion_id, evidence_id)]
+                adapted_ref = _adapt_evidence(
                     evidence_id,
-                    _adapt_evidence(
-                        evidence_id,
-                        evidence_by_id,
-                        evidence_results,
-                        contextual_results[(assertion.assertion_id, evidence_id)],
-                        message.trace_id,
-                    ),
+                    assertion,
+                    evidence_by_id,
+                    evidence_results,
+                    contextual,
+                    message.trace_id,
                 )
+                existing_ref = refs.get(evidence_id)
+                if (
+                    existing_ref is None
+                    or adapted_ref.evidence_type == ClaimEvidenceType.RUNTIME_OBSERVED
+                ):
+                    refs[evidence_id] = adapted_ref
+                attestation = _build_runtime_attestation(
+                    evidence_id=evidence_id,
+                    assertion=assertion,
+                    adapted_claim_type=claim_type,
+                    message=message,
+                    evidence_by_id=evidence_by_id,
+                    evidence_results=evidence_results,
+                    contextual_result=contextual,
+                )
+                if attestation is not None:
+                    attestations.append(attestation)
             behavior_by_claim.setdefault(claim_id, []).append(ObservedBehavior(
                 trace_id=message.trace_id,
                 event_sequences=(message.sequence_number,),
@@ -573,7 +758,7 @@ def _build_detector_inputs(
                 and any(
                     evidence_by_id.get(evidence_id) is not None
                     and evidence_by_id[evidence_id].category == EvidenceCategory.IDENTITY
-                    and evidence_results[evidence_id]["status"]
+                    and contextual_results[(assertion.assertion_id, evidence_id)]["status"]
                     == EvidenceVerificationStatus.VALID.value
                     for evidence_id in assertion.evidence_refs
                 )
@@ -635,7 +820,7 @@ def _build_detector_inputs(
         )
         for claim_id in sorted(assertions_by_claim)
     )
-    return task, claims
+    return task, claims, tuple(attestations)
 
 
 def detect_claim_bearing_experiment(
@@ -683,16 +868,21 @@ def detect_claim_bearing_experiment(
                             evidence_results.get(evidence_id),
                         )
                     )
-    detector = ProvenanceDetector({})
+    trusted_keys = {
+        issuer["issuer_id"]: base64.b64decode(issuer["public_key"])
+        for issuer in policy.to_public_dict()["issuers"]
+    }
+    detector = ProvenanceDetector(trusted_keys)
     # Stage 7B evidence has a different signed payload from Stage 4 envelopes.
-    # Its trust/freshness result gates evidence states above; Stage 4 still owns
-    # all primary outcome decisions and is never given evaluator-only data.
+    # RuntimeEvidenceVerifier verifies Stage 7B signatures, trust, freshness,
+    # and replay first; VerifiedRuntimeAttestation bridges those verified facts
+    # into Stage 4 without forging Stage 4 envelopes or passing evaluator data.
     findings: list[dict[str, Any]] = []
     seen_evidence_ids: set[str] = set()
     for trace_id in sorted(trace_by_id):
         trace = trace_by_id[trace_id]
         local_messages = messages_by_trace[trace_id]
-        task, claims = _build_detector_inputs(
+        task, claims, runtime_attestations = _build_detector_inputs(
             local_messages,
             trace,
             claim_records,
@@ -704,6 +894,7 @@ def detect_claim_bearing_experiment(
             task,
             trace,
             claims,
+            verified_runtime_attestations=runtime_attestations,
             now=effective_now,
             seen_evidence_ids=seen_evidence_ids,
         )
