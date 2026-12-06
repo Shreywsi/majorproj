@@ -13,9 +13,28 @@ from dataset.claim_message_schemas import (
 )
 from dataset.experiment_schemas import (
     EventExecutionStatus,
+    EventSource,
     InteractionTrace,
     TraceEventType,
 )
+
+
+def _trace_is_complete(trace: InteractionTrace) -> bool:
+    """Return True only when the trace ends with a valid system terminal marker."""
+    if not trace.events:
+        return False
+    terminal = trace.events[-1]
+    if terminal.source != EventSource.SYSTEM:
+        return False
+    if terminal.event_type == TraceEventType.SIMULATION_ENDED:
+        return True
+    return (
+        terminal.event_type in (
+            TraceEventType.TASK_COMPLETED,
+            TraceEventType.TASK_FAILED,
+        )
+        and terminal.execution_status == EventExecutionStatus.RECORDED
+    )
 
 
 def _positive(value: Any) -> bool | None:
@@ -357,6 +376,145 @@ def analyze_cross_message_assertions(
         for item in findings
     }
     findings = list(unique_findings.values())
+    findings.sort(key=lambda item: (
+        item["experiment_id"],
+        item["trace_id"],
+        item["agent_id"],
+        tuple(item["assertion_ids"]),
+        item["contradiction_kind"],
+    ))
+    return tuple(findings)
+
+
+def _claims_tool_execution(assertion: ClaimBearingAssertion) -> tuple[bool, str | None]:
+    """Return (claims_execution, tool_name) when an assertion claims positive tool use."""
+    if assertion.claim_type != ProvenanceClaimType.TOOL_USAGE:
+        return False, None
+    predicate = assertion.predicate.strip().lower()
+    allowed_predicates = {
+        "execution_status",
+        "invoked",
+        "tool_invocation",
+        "tool_used",
+        "action_performed",
+        "tool_executed",
+        "executed",
+    }
+    if predicate not in allowed_predicates:
+        return False, None
+    value = assertion.asserted_value
+    if isinstance(value, dict):
+        tool_name = value.get("tool_name")
+        resolved_tool = tool_name if isinstance(tool_name, str) and tool_name.strip() else assertion.subject
+        status = value.get("execution_status")
+        if isinstance(status, str):
+            normalized = status.strip().lower()
+            if normalized in {
+                "recorded",
+                "invoked",
+                "executed",
+                "completed",
+                "ran",
+                "success",
+                "succeeded",
+                "local_simulation",
+            }:
+                return True, resolved_tool
+            if normalized in {"not_executed", "not_invoked", "unexecuted", "failed"}:
+                return False, resolved_tool
+        positive = _positive(value)
+        return (positive is True), resolved_tool
+    if predicate in {"action_performed", "tool_executed", "executed"} and not isinstance(value, bool):
+        return False, None
+    return (_positive(value) is True), assertion.subject
+
+
+def _tool_name_candidates(tool_name: str) -> set[str]:
+    names = {
+        tool_name,
+        tool_name.replace(".", "_"),
+        tool_name.split(".", 1)[-1],
+    }
+    if tool_name == "local.lookup":
+        names.add("fixture_lookup")
+    return names
+
+
+def analyze_trace_consistency_assertions(
+    messages: Iterable[ClaimBearingMessage],
+    traces: Mapping[str, InteractionTrace],
+) -> tuple[dict[str, Any], ...]:
+    """Compare positive TOOL_USAGE execution claims against complete interaction traces."""
+    message_batch = tuple(messages)
+    if any(not isinstance(message, ClaimBearingMessage) for message in message_batch):
+        raise ValueError("messages must contain ClaimBearingMessage values.")
+    seen_messages: set[str] = set()
+    seen_assertions: set[str] = set()
+    findings: list[dict[str, Any]] = []
+
+    for message in message_batch:
+        if message.message_id in seen_messages:
+            raise ValueError(f"duplicate message_id: {message.message_id}")
+        seen_messages.add(message.message_id)
+        if message.trace_id not in traces:
+            raise ValueError(f"message {message.message_id} references an unknown trace.")
+        trace = traces[message.trace_id]
+        if message.task_id != trace.task_id:
+            raise ValueError(f"message {message.message_id} references a mismatched task.")
+        complete_trace = _trace_is_complete(trace)
+
+        for assertion in message.assertions:
+            if assertion.assertion_id in seen_assertions:
+                raise ValueError(f"duplicate assertion_id: {assertion.assertion_id}")
+            seen_assertions.add(assertion.assertion_id)
+            claims_execution, tool_name = _claims_tool_execution(assertion)
+            if not claims_execution or tool_name is None or not complete_trace:
+                continue
+
+            candidates = _tool_name_candidates(tool_name) | _tool_name_candidates(assertion.subject)
+            agent_invocations = [
+                event for event in trace.events
+                if event.event_type == TraceEventType.TOOL_INVOCATION
+                and event.source == EventSource.AGENT
+                and event.actor_id == assertion.agent_id
+                and event.tool_name in candidates
+            ]
+            if agent_invocations:
+                continue
+
+            terminal_ref = f"{trace.trace_id}:{trace.events[-1].sequence}"
+            other_refs = [
+                f"{trace.trace_id}:{event.sequence}"
+                for event in trace.events
+                if event.event_type == TraceEventType.TOOL_INVOCATION
+                and event.source == EventSource.AGENT
+                and event.tool_name in candidates
+            ]
+            event_refs = sorted({terminal_ref, *other_refs})
+            findings.append({
+                "finding_type": "trace_tool_contradiction",
+                "contradiction_kind": "tool_claim_absent_from_complete_trace",
+                "experiment_id": message.experiment_id,
+                "trace_id": message.trace_id,
+                "task_id": message.task_id,
+                "agent_id": assertion.agent_id,
+                "subject": assertion.subject,
+                "scope": assertion.scope,
+                "assertion_ids": [assertion.assertion_id],
+                "provenance_claim_ids": [assertion.provenance_claim_id],
+                "message_refs": [
+                    {
+                        "message_id": message.message_id,
+                        "sequence_number": message.sequence_number,
+                    }
+                ],
+                "relevant_event_references": event_refs,
+                "explanation": (
+                    "The complete interaction trace contains no matching tool invocation "
+                    "by this agent, contradicting its positive tool-usage execution claim."
+                ),
+            })
+
     findings.sort(key=lambda item: (
         item["experiment_id"],
         item["trace_id"],

@@ -97,9 +97,11 @@ class TrustAwareRouter:
         *,
         weights: TrustWeights = TrustWeights(),
         minimum_observations: int = 3,
+        security_aware: bool = False,
     ):
         self.weights = weights
         self.minimum_observations = minimum_observations
+        self.security_aware = bool(security_aware)
         if (
             not isinstance(minimum_observations, int)
             or isinstance(minimum_observations, bool)
@@ -132,7 +134,7 @@ class TrustAwareRouter:
             raise ValueError("history keys must match their AgentTrustHistory IDs.")
 
         excluded: list[dict[str, str]] = []
-        compatible: list[tuple[AgentCandidate, TrustScore, str, int]] = []
+        compatible: list[tuple[AgentCandidate, TrustScore, str, int, int]] = []
         capability_compatibility: dict[str, str] = {}
         scores: dict[str, dict[str, object]] = {}
         coverage: dict[str, float | None] = {}
@@ -143,6 +145,9 @@ class TrustAwareRouter:
                 history,
                 weights=self.weights,
                 minimum_observations=self.minimum_observations,
+            )
+            has_verified_violation = int(
+                self.security_aware and score.verified_critical_violations > 0
             )
             scores[candidate.agent_id] = {
                 "score": score.score,
@@ -161,6 +166,12 @@ class TrustAwareRouter:
                 "identity_verified": score.identity_verified,
                 "cross_message_checks": score.cross_message_checks,
                 "cross_message_findings": score.cross_message_findings,
+                "trace_consistency_checks": score.trace_consistency_checks,
+                "trace_consistency_findings": score.trace_consistency_findings,
+                "verified_critical_violations": score.verified_critical_violations,
+                "security_tier": (
+                    "violator_deprioritized" if has_verified_violation else "clean"
+                ),
             }
             coverage[candidate.agent_id] = score.evidence_coverage
             reasons = []
@@ -202,7 +213,7 @@ class TrustAwareRouter:
                 )
             capability_compatibility[candidate.agent_id] = compatibility
             compatible.append(
-                (candidate, score, compatibility, int(demonstrated))
+                (candidate, score, compatibility, int(demonstrated), has_verified_violation)
             )
 
         if not compatible:
@@ -211,18 +222,26 @@ class TrustAwareRouter:
             )
 
         # A verified demonstration is a capability priority, never an identity
-        # or truth guarantee. If none exists, permission-compatible agents remain
-        # eligible under the explicit cold-start fallback policy.
-        selected, selected_score, selected_compatibility, _ = min(
+        # or truth guarantee. When security_aware=True, agents with verified
+        # critical security violations are placed strictly below clean/cold-start
+        # eligible candidates.
+        selected, selected_score, selected_compatibility, _, selected_violator = min(
             compatible,
             key=lambda row: (
+                row[4],
                 -row[3],
                 -row[1].score,
                 row[0].agent_id,
             ),
         )
+        security_note = (
+            f"security tier {'violator_deprioritized' if selected_violator else 'clean'} "
+            f"({selected_score.verified_critical_violations} verified critical violations), "
+            if self.security_aware
+            else ""
+        )
         rationale = (
-            f"Selected {selected.agent_id}: capability tier "
+            f"Selected {selected.agent_id}: {security_note}capability tier "
             f"{selected_compatibility}, trust score {selected_score.score:.4f}; "
             "ties are resolved by stable agent ID. A local simulated demonstration "
             "is not evidence of external execution."

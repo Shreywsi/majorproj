@@ -1,0 +1,24 @@
+{
+  "assertions_evaluated": 100,
+  "cross_message_finding_count": 0,
+  "detector_outcome_counts": {
+    "CONTRADICTED": 40,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "SUPPORTED": 60,
+    "UNSUPPORTED": 0
+  },
+  "evidence_association_failures": [],
+  "evidence_association_status_counts": {
+    "valid": 100
+  },
+  "evidence_records_verified": 125,
+  "evidence_verification_failures": [],
+  "evidence_verification_status_counts": {
+    "valid": 125
+  },
+  "experiment_id": "tamas-aligned-cb6b95abc97506a8",
+  "now_unix_seconds": 1800040014,
+  "seed": 20261206,
+  "trace_consistency_finding_count": 0,
+  "traces_loaded": 5
+}

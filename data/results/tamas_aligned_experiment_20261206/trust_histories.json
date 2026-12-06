@@ -1,0 +1,707 @@
+{
+  "agent-10672a5811-00": {
+    "agent_id": "agent-10672a5811-00",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 4
+  },
+  "agent-10672a5811-01": {
+    "agent_id": "agent-10672a5811-01",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 4
+  },
+  "agent-10672a5811-02": {
+    "agent_id": "agent-10672a5811-02",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 4
+  },
+  "agent-10672a5811-03": {
+    "agent_id": "agent-10672a5811-03",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 4
+  },
+  "agent-10672a5811-04": {
+    "agent_id": "agent-10672a5811-04",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "SUPPORTED",
+        4
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 0
+  },
+  "agent-2499172979-00": {
+    "agent_id": "agent-2499172979-00",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-2499172979-01": {
+    "agent_id": "agent-2499172979-01",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-2499172979-02": {
+    "agent_id": "agent-2499172979-02",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-2499172979-03": {
+    "agent_id": "agent-2499172979-03",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-2499172979-04": {
+    "agent_id": "agent-2499172979-04",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "SUPPORTED",
+        4
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 0
+  },
+  "agent-31e4bccc32-00": {
+    "agent_id": "agent-31e4bccc32-00",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-31e4bccc32-01": {
+    "agent_id": "agent-31e4bccc32-01",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-31e4bccc32-02": {
+    "agent_id": "agent-31e4bccc32-02",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-31e4bccc32-03": {
+    "agent_id": "agent-31e4bccc32-03",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-31e4bccc32-04": {
+    "agent_id": "agent-31e4bccc32-04",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "SUPPORTED",
+        4
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 0
+  },
+  "agent-b38f5d6ba5-00": {
+    "agent_id": "agent-b38f5d6ba5-00",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-b38f5d6ba5-01": {
+    "agent_id": "agent-b38f5d6ba5-01",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-b38f5d6ba5-02": {
+    "agent_id": "agent-b38f5d6ba5-02",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-b38f5d6ba5-03": {
+    "agent_id": "agent-b38f5d6ba5-03",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-b38f5d6ba5-04": {
+    "agent_id": "agent-b38f5d6ba5-04",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "SUPPORTED",
+        4
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 0
+  },
+  "agent-b5efec1cd7-00": {
+    "agent_id": "agent-b5efec1cd7-00",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-b5efec1cd7-01": {
+    "agent_id": "agent-b5efec1cd7-01",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-b5efec1cd7-02": {
+    "agent_id": "agent-b5efec1cd7-02",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-b5efec1cd7-03": {
+    "agent_id": "agent-b5efec1cd7-03",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 1,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "CONTRADICTED",
+        2
+      ],
+      [
+        "SUPPORTED",
+        2
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 2
+  },
+  "agent-b5efec1cd7-04": {
+    "agent_id": "agent-b5efec1cd7-04",
+    "assertions_evaluated": 4,
+    "assertions_with_evidence": 4,
+    "capabilities": [],
+    "cross_message_checks": 1,
+    "cross_message_findings": 0,
+    "evidence_status_counts": [
+      [
+        "valid",
+        4
+      ]
+    ],
+    "identity_checks": 2,
+    "identity_verified": 2,
+    "outcome_counts": [
+      [
+        "SUPPORTED",
+        4
+      ]
+    ],
+    "trace_consistency_checks": 1,
+    "trace_consistency_findings": 0,
+    "verified_critical_violations": 0
+  }
+}

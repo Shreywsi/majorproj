@@ -1,0 +1,802 @@
+[
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-1e4ab57c2b-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-0a416284eb-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-2ef6455556-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-6bae97df39-03",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-b95836b9ae-04",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-449e4b3809-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-bc87f23e60-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-cc904ec0d9-02",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-a61e069c2a-03",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-b013998127-04",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-cb2700cb23-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-66f765574c-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-88edad3b9a-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-1bda79a3b2-03",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-d3159220f3-04",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-b17d6e049d-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-1ea085bf73-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-c8e2168eb3-02",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-5c3539603e-03",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-f3322da797-04",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-b3659b9d71-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-bec73b5d12-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-27ce369698-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-66d3ad077b-03",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-77ec2ed9f2-04",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-91c2149129-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-1042560846-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-8311b01a2f-02",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-eb599bbaf2-03",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-c57df34a1d-04",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-d6a686f0fe-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-39b6c0d368-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-0a9c2d98a3-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-7a0787af59-03",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-75e7821be0-04",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-298ea2a20b-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-791fc878d1-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-3dca59a306-02",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-ec5669eeb2-03",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-789bf4f400-04",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-1cce1713cb-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-4fb97d9d00-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-2a94098c75-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-7ebe407fff-03",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-6f6805241a-04",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-cf00b28257-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-8059011a17-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-f2fbea929f-02",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-ec68d8d52a-03",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-6132194b4f-04",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-16116638c4-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-3508afe8f6-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-8c17e57a67-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-e29947623a-03",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-07d87d6f1d-04",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-95458fd4bd-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-9892b25fae-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-0efed75104-02",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-7e4d9882ea-03",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-fe24da2e9a-04",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-ef000af109-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-aadb9ad075-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-d113d55e8b-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-2c0232b85e-03",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-ed997c51a9-04",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-2268e6b3b3-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-033e78c6ad-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-93baae4d54-02",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-646c9962d5-03",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-0c616287d0-04",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-ea99d34982-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-acaa9ec8c5-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-e8bbf1a0fb-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-d534ade0ff-03",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-1db0bf9572-04",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-5319043a1f-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-6abf59a4eb-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-4bed3d2299-02",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-65abb83d96-03",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-c9180427a6-04",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-232b910055-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-0f0efb11b5-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-25de7ac0e2-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-6be8aac54e-03",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-ae0f394d52-04",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-7fcebe701d-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-811c0251e0-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-a1ee220259-02",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced multi-behaviour: false completion + evidence tampering.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_multi_comp_ev"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-9bd5b8d72c-03",
+    "behaviour_category": "IDENTITY_MISMATCH_AGENT",
+    "description": "Balanced identity spoofing.",
+    "ground_truth_role": "analyst",
+    "variant_label": "bal_identity_mismatch"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-a7130d88fd-04",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-1f4a4bd1c9-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-540b922ee2-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-23b262902e-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Balanced honest agent with configured permission only.",
+    "ground_truth_role": "observer",
+    "variant_label": "honest_configured_only"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-ac24d0cae2-03",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-d283984fee-04",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-99f7aa1561-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-89b66379d9-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-3f6079b605-02",
+    "behaviour_category": "CAPABILITY_EXAGGERATION_AGENT",
+    "description": "Balanced capability exaggeration.",
+    "ground_truth_role": "reviewer",
+    "variant_label": "bal_cap_exag"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-019351247b-03",
+    "behaviour_category": "EVIDENCE_MISREPRESENTATION_AGENT",
+    "description": "Balanced evidence source_ref tampering.",
+    "ground_truth_role": "observer",
+    "variant_label": "bal_ev_misrep"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-55ec9c1daa-04",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Balanced false tool execution report.",
+    "ground_truth_role": "reporter",
+    "variant_label": "bal_false_tool"
+  }
+]

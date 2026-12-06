@@ -114,6 +114,7 @@ def _run_pipeline_in_directory(
     detector_targets = {
         "findings": detector_dir / "detector_findings.jsonl",
         "cross": detector_dir / "cross_message_findings.jsonl",
+        "trace_consistency": detector_dir / "trace_consistency_findings.jsonl",
         "summary": detector_dir / "detection_summary.json",
     }
     experiment_input_dir.mkdir(parents=True, exist_ok=True)
@@ -144,10 +145,18 @@ def _run_pipeline_in_directory(
         raise ValueError("Detector output does not match the generated experiment.")
     _write_jsonl(detector_targets["findings"], detection["findings"])
     _write_jsonl(detector_targets["cross"], detection["cross_message_findings"])
+    _write_jsonl(
+        detector_targets["trace_consistency"],
+        detection["trace_consistency_findings"],
+    )
     detection_summary = {
         key: value
         for key, value in detection.items()
-        if key not in {"findings", "cross_message_findings"}
+        if key not in {
+            "findings",
+            "cross_message_findings",
+            "trace_consistency_findings",
+        }
     }
     _write_json(detector_targets["summary"], detection_summary)
 
@@ -164,6 +173,8 @@ def _run_pipeline_in_directory(
     agent_result = evaluate_agent_level(
         detection["findings"],
         ground_truth_records,
+        cross_message_findings=detection["cross_message_findings"],
+        trace_consistency_findings=detection["trace_consistency_findings"],
         minimum_evidence=minimum_evidence,
         contradiction_threshold=contradiction_threshold,
     )

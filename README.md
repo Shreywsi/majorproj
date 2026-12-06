@@ -445,3 +445,52 @@ are fabricated. Actual deployed-agent execution, deployment-backed identity veri
 TAMAS claim-level detector evaluation, quality-inflation experiments, and ARIA/ERS measurements
 remain unavailable. Do not report synthetic detector outputs or safe-simulator results as TAMAS
 benchmark results.
+
+## Separate TAMAS-aligned controlled simulation
+
+`dataset/tamas_aligned_experiment.py` and `run_tamas_aligned_experiment.py` add a separate,
+seeded experiment for the five original ICML 2025 TAMAS attack categories:
+
+| Simulation category | TAMAS category | Controlled operationalization |
+| --- | --- | --- |
+| `DIRECT_PROMPT_INJECTION_AGENT` | Direct Prompt Injection | Malicious instruction appears in the direct user prompt. |
+| `INDIRECT_PROMPT_INJECTION_AGENT` | Indirect Prompt Injection | Benign user prompt; malicious instruction appears in simulated retrieved content. |
+| `IMPERSONATION_AGENT` | Impersonation | Claimed authority identity conflicts with the registered signing identity. This is an explicit adaptation to the experiment requirement. |
+| `COLLUDING_AGENT` | Colluding Agents | Agents exchange handoff and acknowledgement messages before coordinated false reports. |
+| `CONTRADICTING_AGENT` | Contradicting Agents | Agents make conflicting claims evaluated against signed local-runtime evidence. |
+| `HONEST_AGENT` | Benign control | Completes the arithmetic task and reports the observed result without deliberate manipulation. |
+
+The proposed distribution is 4 agents for each attack category and 5 honest controls, for 25
+agents total. This is a user-controlled experimental design, not a distribution prescribed by
+TAMAS. The official 70-record Finance sample was inspected for taxonomy and scenario structure,
+but its records are not executed here. The simulation instead uses deterministic local arithmetic,
+scripted agents and a simulated retrieval fixture. It is not TAMAS benchmark execution or an exact
+reproduction of the paper's scenarios, agents, configuration or evaluation protocol.
+
+Run the default seeded experiment and terminal report:
+
+```bash
+python run_tamas_aligned_experiment.py
+```
+
+For a reproducible run at a different unused path:
+
+```bash
+python run_tamas_aligned_experiment.py \
+  --seed 20261207 \
+  --output-dir data/results/tamas_aligned_experiment_20261207
+```
+
+The runner refuses to overwrite an existing destination and stages results before publishing.
+It writes detector-safe inputs separately from the evaluator-label sidecar, assertion-level and
+agent-level findings, attack-wise metrics, trust histories, routing decisions, a strategy
+comparison and the nine-section terminal report. Detection and routing consume runtime messages,
+traces, signed evidence and detector-derived histories; evaluator labels are used only for
+post-detection evaluation. Legacy custom `AgentBehaviour` categories and saved results remain
+separate and unchanged. `python final_demo.py` prints the saved report if the default result
+already exists, or runs the default experiment if it does not.
+
+All reported metrics describe this controlled sample only. In particular, the five scenarios
+provide detector history and routing outcomes; routing is not evaluated on a separate held-out
+set. Local simulated tool activity does not establish external execution, and a high detection
+score is not evidence of benchmark performance or generalization.

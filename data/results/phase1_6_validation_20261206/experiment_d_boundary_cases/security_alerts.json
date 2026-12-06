@@ -1,0 +1,30 @@
+[
+  {
+    "agent_id": "p15-ag-70927c6efc-02",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-001-0010"
+    ],
+    "event_references": [
+      "p15-trace-001:12",
+      "p15-trace-001:3"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-96e2643867-01",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-001-0006",
+      "p15-assert-001-0007"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "The same agent made incompatible tool-use assertions for the same tool, with no matching invocation in its trace.",
+    "rule": "tool_invocation_status_conflict",
+    "severity": "HIGH"
+  }
+]

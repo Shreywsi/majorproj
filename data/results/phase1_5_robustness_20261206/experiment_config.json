@@ -1,0 +1,15 @@
+{
+  "description": "Independent robustness evaluation of unmodified Phase 1 detector.",
+  "evaluator_settings": {
+    "contradiction_threshold": 0.5,
+    "minimum_evidence": 2
+  },
+  "phase": "1.5",
+  "seeds": {
+    "A": 101,
+    "B": 102,
+    "C": 103,
+    "D": 104,
+    "E": 105
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "assertions_evaluated": 100,
+  "contradicted_assertions": 40,
+  "detected_malicious_agents": 20,
+  "inconclusive_agents": 0,
+  "insufficient_evidence_assertions": 0,
+  "malicious_agents_in_ground_truth": 20,
+  "outcome_counts": {
+    "CONTRADICTED": 40,
+    "SUPPORTED": 60
+  },
+  "security_alerts": 48,
+  "unsupported_assertions": 0
+}

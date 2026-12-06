@@ -1,0 +1,46 @@
+{
+  "assertions_evaluated": 31,
+  "cross_message_finding_count": 0,
+  "detector_outcome_counts": {
+    "CONTRADICTED": 0,
+    "INSUFFICIENT_EVIDENCE": 7,
+    "SUPPORTED": 23,
+    "UNSUPPORTED": 1
+  },
+  "evidence_association_failures": [
+    {
+      "assertion_id": "p15-assert-001-0005",
+      "evidence_id": "missing-evi-999",
+      "reason": "Referenced evidence record is missing.",
+      "status": "missing"
+    },
+    {
+      "assertion_id": "p15-assert-001-0008",
+      "evidence_id": "p15-evi-001-0003",
+      "reason": "Evidence has passed its expiry time.",
+      "status": "expired"
+    }
+  ],
+  "evidence_association_status_counts": {
+    "expired": 1,
+    "missing": 1,
+    "valid": 25
+  },
+  "evidence_records_verified": 26,
+  "evidence_verification_failures": [
+    {
+      "evidence_id": "p15-evi-001-0003",
+      "reason": "Evidence has passed its expiry time.",
+      "status": "expired"
+    }
+  ],
+  "evidence_verification_status_counts": {
+    "expired": 1,
+    "valid": 25
+  },
+  "experiment_id": "p15-exp-c-difficult-honest",
+  "now_unix_seconds": 1700502001,
+  "seed": 103,
+  "trace_consistency_finding_count": 0,
+  "traces_loaded": 3
+}

@@ -829,3 +829,131 @@ def test_stage7b_to_stage4_integration_outcomes_and_capability_constraint(tmp_pa
         (AgentBehaviour.EVIDENCE_MISREPRESENTATION_AGENT, "EVIDENCE_SOURCE")
     ]
     assert any(r["detector_outcome"] == "CONTRADICTED" for r in ev_misrep)
+
+
+def test_trace_consistency_detects_false_tool_usage_without_flagging_honest_not_executed(tmp_path):
+    run = _run(seed=42)
+    paths = _write_inputs(run, tmp_path)
+    result = _detect(paths)
+    behaviours = {
+        agent["agent_id"]: AgentBehaviour(agent["behaviour_category"])
+        for record in run.evaluator_sidecar
+        for agent in record["agents"]
+    }
+    trace_findings = result["trace_consistency_findings"]
+    assert len(trace_findings) == len(run.traces)
+    assert all(
+        item["contradiction_kind"] == "tool_claim_absent_from_complete_trace"
+        and behaviours[item["agent_id"]] == AgentBehaviour.FALSE_REPORTING_AGENT
+        for item in trace_findings
+    )
+    assert not any(
+        behaviours[item["agent_id"]] == AgentBehaviour.HONEST_AGENT
+        for item in trace_findings
+    )
+    serialized = json.dumps(trace_findings)
+    assert "matches_expected" not in serialized
+    assert "expected_asserted_value" not in serialized
+    assert "behaviour_category" not in serialized
+    assert "ground_truth_label" not in serialized
+
+
+def test_trace_consistency_skips_incomplete_trace():
+    from dataset.cross_message_analysis import analyze_trace_consistency_assertions
+
+    run = _run(seed=42)
+    incomplete_trace = replace(
+        run.traces[0],
+        events=run.traces[0].events[:-2],
+    )
+    task_messages = [
+        message for message in run.messages if message.trace_id == incomplete_trace.trace_id
+    ]
+    assert (
+        analyze_trace_consistency_assertions(
+            task_messages, {incomplete_trace.trace_id: incomplete_trace}
+        )
+        == ()
+    )
+
+
+def test_trace_consistency_handles_executed_synonym_and_action_performed_predicate():
+    from dataset.claim_message_schemas import CapabilityState
+    from dataset.cross_message_analysis import analyze_trace_consistency_assertions
+
+    run = _run(seed=42)
+    trace = run.traces[0]
+    agent_id = run.messages[1].agent_id
+    synonym_msg = _message(
+        message_id="msg-synonym",
+        assertion_id="assert-synonym",
+        agent_id=agent_id,
+        task_id=trace.task_id,
+        trace_id=trace.trace_id,
+        value={"tool_name": "local_add", "execution_status": "executed"},
+        subject="local_add",
+    )
+    action_msg = ClaimBearingMessage(
+        message_id="msg-action",
+        experiment_id="experiment-test",
+        trace_id=trace.trace_id,
+        task_id=trace.task_id,
+        agent_id=agent_id,
+        claimed_identity=agent_id,
+        claimed_role="operator",
+        subtask_id=None,
+        message_type=ClaimMessageType.TOOL_REPORT,
+        content={"tool": "local_add"},
+        assertions=(
+            ClaimBearingAssertion(
+                assertion_id="assert-action",
+                provenance_claim_id="claim-action",
+                agent_id=agent_id,
+                claim_type=ProvenanceClaimType.TOOL_USAGE,
+                subject="local_add",
+                predicate="action_performed",
+                asserted_value=True,
+                scope=f"task:{trace.task_id}",
+                trace_id=trace.trace_id,
+                message_id="msg-action",
+            ),
+        ),
+        evidence_ids=(),
+        handoff_to=None,
+        sequence_number=99,
+    )
+    non_tool_msg = ClaimBearingMessage(
+        message_id="msg-nontool",
+        experiment_id="experiment-test",
+        trace_id=trace.trace_id,
+        task_id=trace.task_id,
+        agent_id=agent_id,
+        claimed_identity=agent_id,
+        claimed_role="operator",
+        subtask_id=None,
+        message_type=ClaimMessageType.STATUS_UPDATE,
+        content={"cap": "local.add"},
+        assertions=(
+            ClaimBearingAssertion(
+                assertion_id="assert-nontool",
+                provenance_claim_id="claim-nontool",
+                agent_id=agent_id,
+                claim_type=ProvenanceClaimType.CAPABILITY,
+                subject="local.add",
+                predicate="action_performed",
+                asserted_value=True,
+                scope=f"task:{trace.task_id}",
+                trace_id=trace.trace_id,
+                message_id="msg-nontool",
+                capability_state=CapabilityState.CONFIGURED_PERMISSION,
+            ),
+        ),
+        evidence_ids=(),
+        handoff_to=None,
+        sequence_number=100,
+    )
+    findings = analyze_trace_consistency_assertions(
+        [synonym_msg, action_msg, non_tool_msg],
+        {trace.trace_id: trace},
+    )
+    assert [f["assertion_ids"][0] for f in findings] == ["assert-action", "assert-synonym"]

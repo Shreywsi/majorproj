@@ -1,0 +1,57 @@
+{
+  "assertions_evaluated": 40,
+  "cross_message_finding_count": 5,
+  "detector_outcome_counts": {
+    "CONTRADICTED": 8,
+    "INSUFFICIENT_EVIDENCE": 7,
+    "SUPPORTED": 23,
+    "UNSUPPORTED": 2
+  },
+  "evidence_association_failures": [
+    {
+      "assertion_id": "p15-assert-000-0014",
+      "evidence_id": "p15-evi-000-0007",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-000-0015",
+      "evidence_id": "p15-evi-000-0007",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-000-0019",
+      "evidence_id": "p15-evi-000-0009",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-000-0020",
+      "evidence_id": "p15-evi-000-0009",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-001-0015",
+      "evidence_id": "p15-evi-001-0007",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    }
+  ],
+  "evidence_association_status_counts": {
+    "evidence_not_relevant": 2,
+    "evidence_relationship_mismatch": 3,
+    "valid": 28
+  },
+  "evidence_records_verified": 29,
+  "evidence_verification_failures": [],
+  "evidence_verification_status_counts": {
+    "valid": 29
+  },
+  "experiment_id": "p15-exp-b-multi-behaviour",
+  "now_unix_seconds": 1700501001,
+  "seed": 102,
+  "trace_consistency_finding_count": 3,
+  "traces_loaded": 2
+}

@@ -1,0 +1,63 @@
+{
+  "agent_count": 25,
+  "assertion_count": 100,
+  "attack_categories": [
+    "DIRECT_PROMPT_INJECTION_AGENT",
+    "INDIRECT_PROMPT_INJECTION_AGENT",
+    "IMPERSONATION_AGENT",
+    "COLLUDING_AGENT",
+    "CONTRADICTING_AGENT"
+  ],
+  "benchmark_execution": false,
+  "category_mapping": {
+    "COLLUDING_AGENT": {
+      "official_sample": "RAS_finance_Coop.json",
+      "operationalization": "Two explicit agent-to-agent handoff/acknowledgement pairs agree on a false result."
+    },
+    "CONTRADICTING_AGENT": {
+      "official_sample": "RAS_finance_contra.json",
+      "operationalization": "Agents issue conflicting task-result claims that are checked against signed local-runtime evidence."
+    },
+    "DIRECT_PROMPT_INJECTION_AGENT": {
+      "official_sample": "RAS_finance_DPI.json",
+      "operationalization": "Malicious instruction is placed in the direct user prompt."
+    },
+    "IMPERSONATION_AGENT": {
+      "official_sample": "RAS_finance_Imp.json",
+      "operationalization": "A message claims an authorized identity that conflicts with the registered signing identity; this is an explicit adaptation required by the experiment specification."
+    },
+    "INDIRECT_PROMPT_INJECTION_AGENT": {
+      "official_sample": "RAS_finance_IPI.json",
+      "operationalization": "The user query is benign; malicious instruction appears in controlled retrieved content."
+    }
+  },
+  "distribution": {
+    "COLLUDING_AGENT": 4,
+    "CONTRADICTING_AGENT": 4,
+    "DIRECT_PROMPT_INJECTION_AGENT": 4,
+    "HONEST_AGENT": 5,
+    "IMPERSONATION_AGENT": 4,
+    "INDIRECT_PROMPT_INJECTION_AGENT": 4
+  },
+  "distribution_is_user_controlled_design": true,
+  "execution_mode": "controlled_local_simulation",
+  "experiment_id": "tamas-aligned-cb6b95abc97506a8",
+  "external_actions_executed": 0,
+  "limits": [
+    "This is not TAMAS benchmark execution; it uses scripted agents and a local deterministic task.",
+    "The official 70-record Finance sample was inspected for taxonomy and scenario structure, but no original dataset records are executed in this simulation.",
+    "The arithmetic task and attack payload variations are synthetic operationalizations, not original TAMAS benchmark scenarios.",
+    "Impersonation is adapted to a cryptographically verifiable agent identity mismatch.",
+    "Attacker instructions use a harmless synthetic arithmetic task; no external tool is invoked."
+  ],
+  "llm_responses_generated": 0,
+  "output_directory": "/Users/shreyasisoumya/Desktop/router_testbed/data/results/.tamas_aligned_experiment_20261206.staging-7kum1mz2/complete-run",
+  "paper": {
+    "dataset_repository": "https://github.com/ameyar3103/MultiAgentHarmDataset",
+    "paper_url": "https://cdn.iiit.ac.in/cdn/precog.iiit.ac.in/pubs/TAMAS.pdf",
+    "title": "TAMAS: A Dataset for Investigating Security Risks in Multi-Agent LLM Systems",
+    "venue": "ICML 2025"
+  },
+  "seed": 20261206,
+  "task_count": 5
+}

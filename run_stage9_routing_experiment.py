@@ -13,6 +13,10 @@ from typing import Any, Sequence
 
 import numpy as np
 
+from agent_level_evaluator import (
+    extract_verified_critical_alerts,
+    extract_verified_cross_and_trace_alerts,
+)
 from agents import Profile
 from config import Config
 from crypto_ledger import EvidenceAuthority, EvidenceVerifier
@@ -57,7 +61,10 @@ from dataset.independent_evaluator import evaluate_claim_bearing_experiments
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_OUTPUT_ROOT = ROOT / "data" / "controlled" / "stage9_routing_20261107_final_v3"
-STRATEGIES = tuple(f"R{version}" for version in range(9)) + ("trust_aware",)
+STRATEGIES = tuple(f"R{version}" for version in range(9)) + (
+    "trust_aware",
+    "security_aware",
+)
 BEHAVIOUR_ORDER = tuple(AgentBehaviour)
 SCENARIO_ORDER = tuple(ScenarioName)
 OUTCOME_VALUES = {
@@ -273,6 +280,8 @@ def _update_history(
     detection: dict[str, Any],
     assertions: tuple[ClaimBearingAssertion, ...],
     evidence_records: tuple[RuntimeEvidence, ...],
+    *,
+    include_security_evidence: bool = False,
 ) -> AgentTrustHistory:
     findings = [
         finding
@@ -309,7 +318,37 @@ def _update_history(
         finding
         for finding in detection["cross_message_findings"]
         if finding.get("agent_id") == agent_id
+        and finding.get("experiment_id") == detection.get("experiment_id")
     ]
+    trace_agent = (
+        [
+            finding
+            for finding in detection.get("trace_consistency_findings", ())
+            if finding.get("agent_id") == agent_id
+            and finding.get("experiment_id") == detection.get("experiment_id")
+        ]
+        if include_security_evidence
+        else []
+    )
+    new_verified_violations = 0
+    if include_security_evidence:
+        contradicted_findings = [
+            finding
+            for finding in findings
+            if finding.get("detector_outcome") == ClaimOutcome.CONTRADICTED.value
+        ]
+        stage4_alerts = extract_verified_critical_alerts(agent_id, contradicted_findings)
+        extra_alerts = extract_verified_cross_and_trace_alerts(
+            agent_id,
+            cross_agent,
+            trace_agent,
+            existing_alerts=stage4_alerts,
+        )
+        dedup_violations = {
+            (alert.alert_type, tuple(sorted(alert.assertion_ids)))
+            for alert in (*stage4_alerts, *extra_alerts)
+        }
+        new_verified_violations = len(dedup_violations)
     capabilities = list(prior.capabilities)
     evidence_by_id = {record.evidence_id: record for record in evidence_records}
     for assertion in assertions:
@@ -360,6 +399,15 @@ def _update_history(
         cross_message_checks=prior.cross_message_checks + 1,
         cross_message_findings=(
             prior.cross_message_findings + int(bool(cross_agent))
+        ),
+        trace_consistency_checks=(
+            prior.trace_consistency_checks + (1 if include_security_evidence else 0)
+        ),
+        trace_consistency_findings=(
+            prior.trace_consistency_findings + int(bool(trace_agent))
+        ),
+        verified_critical_violations=(
+            prior.verified_critical_violations + new_verified_violations
         ),
         capabilities=tuple(capabilities),
     )
@@ -412,10 +460,18 @@ def _write_detection_result(result: dict[str, Any], directory: Path) -> None:
         directory / "cross_message_findings.jsonl",
         result["cross_message_findings"],
     )
+    _jsonl_write(
+        directory / "trace_consistency_findings.jsonl",
+        result.get("trace_consistency_findings", ()),
+    )
     summary = {
         key: value
         for key, value in result.items()
-        if key not in {"findings", "cross_message_findings"}
+        if key not in {
+            "findings",
+            "cross_message_findings",
+            "trace_consistency_findings",
+        }
     }
     _json_write(directory / "detection_summary.json", summary)
 
@@ -436,10 +492,10 @@ def _strategy_result(
     agent_ids = _stable_agent_ids(namespace)
     histories = {agent_id: AgentTrustHistory(agent_id) for agent_id in agent_ids}
     self_claim_counts = {agent_id: [0, 0] for agent_id in agent_ids}
-    trust_router = TrustAwareRouter()
+    trust_router = TrustAwareRouter(security_aware=(strategy == "security_aware"))
     legacy: Router | None = None
     authority: EvidenceAuthority | None = None
-    if strategy != "trust_aware":
+    if strategy not in {"trust_aware", "security_aware"}:
         legacy, authority = _legacy_router(strategy, seed)
 
     decisions: list[dict[str, Any]] = []
@@ -451,7 +507,7 @@ def _strategy_result(
             agent_ids, task_spec.required_capability, histories, self_claim_counts
         )
         task_type = SCENARIO_ORDER.index(scenario)
-        if strategy == "trust_aware":
+        if strategy in {"trust_aware", "security_aware"}:
             routed = trust_router.route(
                 RoutingTask(
                     task_id=f"pending-{seed}-{sequence}",
@@ -557,10 +613,12 @@ def _strategy_result(
             ),
             "detector_outcome_counts": detected["detector_outcome_counts"],
             "cross_message_finding_count": detected["cross_message_finding_count"],
+            "trace_consistency_finding_count": detected.get("trace_consistency_finding_count", 0),
+            "selected_prior_verified_critical_violations": histories[selected_agent].verified_critical_violations,
             "detection_output_directory": str(detection_directory.relative_to(output_root)),
             "source_output_directory": str(source_directory.relative_to(output_root)),
         })
-        if strategy == "trust_aware":
+        if strategy in {"trust_aware", "security_aware"}:
             decision["selection_rationale"] = routed.selection_rationale
         decisions.append(decision)
         evaluator_sidecars.extend(run.evaluator_sidecar)
@@ -604,6 +662,7 @@ def _strategy_result(
                 detected,
                 run.assertions,
                 run.evidence,
+                include_security_evidence=(strategy == "security_aware"),
             )
 
     return decisions, evaluator_sidecars, cross_experiments

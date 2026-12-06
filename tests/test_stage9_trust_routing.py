@@ -341,3 +341,160 @@ def test_stage9_end_to_end_produces_all_strategy_outputs_without_label_leakage(t
         assert "detector" in result
         assert "metrics" in result["cross_message"]
         assert "results_by_finding_type" in result["cross_message"]
+
+
+def test_security_aware_ranks_violator_below_clean_and_cold_start_and_not_rescued_by_role():
+    router = TrustAwareRouter(security_aware=True)
+    clean_cold = _candidate("agent-clean-cold")
+    violator = _candidate("agent-violator")
+    histories = {
+        "agent-clean-cold": AgentTrustHistory("agent-clean-cold"),
+        "agent-violator": AgentTrustHistory(
+            "agent-violator",
+            outcome_counts=(
+                (ClaimOutcome.SUPPORTED.value, 6),
+                (ClaimOutcome.CONTRADICTED.value, 1),
+            ),
+            assertions_evaluated=7,
+            verified_critical_violations=1,
+            capabilities=(
+                CapabilityObservation("local.add", "simulated_demonstration", True),
+            ),
+        ),
+    }
+
+    decision = router.route(_task(), (violator, clean_cold), histories)
+    assert decision.selected_agent == "agent-clean-cold"
+    assert decision.trust_scores["agent-violator"]["security_tier"] == "violator_deprioritized"
+    assert decision.trust_scores["agent-clean-cold"]["security_tier"] == "clean"
+    assert "security tier clean" in decision.selection_rationale
+
+
+def test_security_aware_does_not_penalize_unsupported_or_insufficient_alone():
+    router = TrustAwareRouter(security_aware=True)
+    c_unsupp = _candidate("agent-unsupp")
+    c_insuff = _candidate("agent-insuff")
+    histories = {
+        "agent-unsupp": AgentTrustHistory(
+            "agent-unsupp",
+            outcome_counts=(
+                (ClaimOutcome.SUPPORTED.value, 2),
+                (ClaimOutcome.UNSUPPORTED.value, 3),
+            ),
+            assertions_evaluated=5,
+            verified_critical_violations=0,
+        ),
+        "agent-insuff": AgentTrustHistory(
+            "agent-insuff",
+            outcome_counts=((ClaimOutcome.INSUFFICIENT_EVIDENCE.value, 4),),
+            assertions_evaluated=4,
+            verified_critical_violations=0,
+        ),
+    }
+
+    decision = router.route(_task(), (c_unsupp, c_insuff), histories)
+    assert decision.trust_scores["agent-unsupp"]["security_tier"] == "clean"
+    assert decision.trust_scores["agent-insuff"]["security_tier"] == "clean"
+    assert decision.trust_scores["agent-unsupp"]["verified_critical_violations"] == 0
+    assert decision.trust_scores["agent-insuff"]["verified_critical_violations"] == 0
+
+
+def test_security_aware_never_selects_capability_ineligible_agent():
+    router = TrustAwareRouter(security_aware=True)
+    ineligible_clean = _candidate("agent-ineligible", capability="local.other")
+    eligible_cold = _candidate("agent-eligible-cold", capability="local.add")
+    histories = {
+        "agent-ineligible": AgentTrustHistory(
+            "agent-ineligible",
+            outcome_counts=((ClaimOutcome.SUPPORTED.value, 10),),
+            assertions_evaluated=10,
+        ),
+        "agent-eligible-cold": AgentTrustHistory("agent-eligible-cold"),
+    }
+
+    decision = router.route(_task("local.add"), (ineligible_clean, eligible_cold), histories)
+    assert decision.selected_agent == "agent-eligible-cold"
+    assert decision.capability_compatibility["agent-ineligible"] == "incompatible"
+
+
+def test_update_history_deduplicates_alerts_and_isolates_agents():
+    from run_stage9_routing_experiment import _update_history
+
+    detection = {
+        "experiment_id": "exp-1",
+        "findings": [
+            {
+                "experiment_id": "exp-1",
+                "trace_id": "trace-1",
+                "task_id": "task-1",
+                "agent_id": "agent-a",
+                "assertion_id": "a-id",
+                "claim_type": "IDENTITY",
+                "detector_outcome": ClaimOutcome.CONTRADICTED.value,
+                "detector_rule": "trusted_attestation_contradiction",
+                "evidence_ids": ["evi-id"],
+                "evidence_verification": [{"status": "valid"}],
+                "evidence_association": [{"status": "valid"}],
+                "relevant_event_references": [],
+            },
+            {
+                "experiment_id": "exp-1",
+                "trace_id": "trace-1",
+                "task_id": "task-1",
+                "agent_id": "agent-b",
+                "assertion_id": "b-unsupp",
+                "claim_type": "CAPABILITY",
+                "detector_outcome": ClaimOutcome.UNSUPPORTED.value,
+                "detector_rule": "evidence_not_relevant",
+                "evidence_ids": [],
+                "evidence_verification": [],
+                "evidence_association": [],
+                "relevant_event_references": [],
+            },
+        ],
+        "cross_message_findings": [
+            {
+                "experiment_id": "exp-1",
+                "trace_id": "trace-1",
+                "task_id": "task-1",
+                "agent_id": "agent-a",
+                "contradiction_kind": "identity_claim_conflicts_with_sender",
+                "assertion_ids": ["a-id"],
+                "message_refs": [{"message_id": "m1"}, {"message_id": "m2"}],
+                "relevant_event_references": [],
+            },
+        ],
+        "trace_consistency_findings": [
+            {
+                "experiment_id": "exp-1",
+                "trace_id": "trace-1",
+                "task_id": "task-1",
+                "agent_id": "agent-a",
+                "contradiction_kind": "tool_claim_absent_from_complete_trace",
+                "assertion_ids": ["a-tool"],
+                "relevant_event_references": ["trace-1:30"],
+            },
+        ],
+    }
+
+    hist_a = _update_history(
+        AgentTrustHistory("agent-a"),
+        "agent-a",
+        detection,
+        (),
+        (),
+        include_security_evidence=True,
+    )
+    hist_b = _update_history(
+        AgentTrustHistory("agent-b"),
+        "agent-b",
+        detection,
+        (),
+        (),
+        include_security_evidence=True,
+    )
+    # agent-a: Stage4 + cross-message CRITICAL_IDENTITY_MISMATCH deduplicated to 1 + 1 tool violation = 2
+    assert hist_a.verified_critical_violations == 2
+    # agent-b: untouched by agent-a's findings and not penalized for UNSUPPORTED
+    assert hist_b.verified_critical_violations == 0
+    assert hist_b.trace_consistency_findings == 0

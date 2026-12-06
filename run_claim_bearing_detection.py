@@ -18,7 +18,10 @@ from dataset.claim_message_schemas import (
     validate_claim_messages,
     validate_messages_against_trace,
 )
-from dataset.cross_message_analysis import analyze_cross_message_assertions
+from dataset.cross_message_analysis import (
+    analyze_cross_message_assertions,
+    analyze_trace_consistency_assertions,
+)
 from dataset.experiment_schemas import (
     ClaimAssertion,
     ClaimEvidence,
@@ -962,6 +965,11 @@ def detect_claim_bearing_experiment(
         {**record, "seed": seed}
         for record in cross_findings
     ]
+    trace_consistency_findings = analyze_trace_consistency_assertions(messages, trace_by_id)
+    trace_consistency_records = [
+        {**record, "seed": seed}
+        for record in trace_consistency_findings
+    ]
     status_counts: dict[str, int] = {}
     for item in evidence_results.values():
         status_counts[item["status"]] = status_counts.get(item["status"], 0) + 1
@@ -999,8 +1007,10 @@ def detect_claim_bearing_experiment(
         ),
         "evidence_association_failures": association_failures,
         "cross_message_finding_count": len(cross_records),
+        "trace_consistency_finding_count": len(trace_consistency_records),
         "findings": findings,
         "cross_message_findings": cross_records,
+        "trace_consistency_findings": trace_consistency_records,
     }
 
 
@@ -1039,6 +1049,7 @@ def run_cli(argv: list[str] | None = None) -> int:
         targets = {
             "findings": output_dir / "detector_findings.jsonl",
             "cross": output_dir / "cross_message_findings.jsonl",
+            "trace_consistency": output_dir / "trace_consistency_findings.jsonl",
             "summary": output_dir / "detection_summary.json",
         }
         existing = [path for path in targets.values() if path.exists()]
@@ -1049,8 +1060,9 @@ def run_cli(argv: list[str] | None = None) -> int:
             )
         _write_jsonl(targets["findings"], result["findings"])
         _write_jsonl(targets["cross"], result["cross_message_findings"])
+        _write_jsonl(targets["trace_consistency"], result["trace_consistency_findings"])
         summary = {key: value for key, value in result.items() if key not in {
-            "findings", "cross_message_findings"
+            "findings", "cross_message_findings", "trace_consistency_findings"
         }}
         targets["summary"].write_text(
             json.dumps(summary, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
@@ -1064,6 +1076,7 @@ def run_cli(argv: list[str] | None = None) -> int:
         "seed": result["seed"],
         "assertions_evaluated": result["assertions_evaluated"],
         "cross_message_finding_count": result["cross_message_finding_count"],
+        "trace_consistency_finding_count": result["trace_consistency_finding_count"],
         "out_dir": str(output_dir),
     }, indent=2, sort_keys=True))
     return 0

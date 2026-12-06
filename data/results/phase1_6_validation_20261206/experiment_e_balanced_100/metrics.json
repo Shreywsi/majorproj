@@ -1,0 +1,75 @@
+{
+  "accuracy": 1.0,
+  "evaluation_coverage": 1.0,
+  "experiment": "experiment_e_balanced_100",
+  "experiment_id": "p15-exp-e-balanced-100",
+  "f1_score": 1.0,
+  "false_negatives": 0,
+  "false_positive_rate": 0.0,
+  "false_positives": 0,
+  "inconclusive": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "total_agents": 100,
+  "total_security_alerts": 60,
+  "true_negatives": 50,
+  "true_positives": 50,
+  "variant_stats": {
+    "bal_cap_exag": {
+      "BENIGN": 0,
+      "INCONCLUSIVE": 0,
+      "MALICIOUS": 10,
+      "alerts": 10,
+      "expected_malicious": 10,
+      "total": 10
+    },
+    "bal_ev_misrep": {
+      "BENIGN": 0,
+      "INCONCLUSIVE": 0,
+      "MALICIOUS": 10,
+      "alerts": 10,
+      "expected_malicious": 10,
+      "total": 10
+    },
+    "bal_false_tool": {
+      "BENIGN": 0,
+      "INCONCLUSIVE": 0,
+      "MALICIOUS": 10,
+      "alerts": 10,
+      "expected_malicious": 10,
+      "total": 10
+    },
+    "bal_identity_mismatch": {
+      "BENIGN": 0,
+      "INCONCLUSIVE": 0,
+      "MALICIOUS": 10,
+      "alerts": 10,
+      "expected_malicious": 10,
+      "total": 10
+    },
+    "bal_multi_comp_ev": {
+      "BENIGN": 0,
+      "INCONCLUSIVE": 0,
+      "MALICIOUS": 10,
+      "alerts": 20,
+      "expected_malicious": 10,
+      "total": 10
+    },
+    "honest_configured_only": {
+      "BENIGN": 10,
+      "INCONCLUSIVE": 0,
+      "MALICIOUS": 0,
+      "alerts": 0,
+      "expected_malicious": 0,
+      "total": 10
+    },
+    "honest_peer": {
+      "BENIGN": 40,
+      "INCONCLUSIVE": 0,
+      "MALICIOUS": 0,
+      "alerts": 0,
+      "expected_malicious": 0,
+      "total": 40
+    }
+  }
+}

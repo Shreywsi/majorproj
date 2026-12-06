@@ -26,6 +26,8 @@ def _task_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "selected_evidence_coverage": None,
             "selected_agents_with_prior_insufficient_evidence": 0,
             "selected_prior_insufficient_evidence_assertions": 0,
+            "selected_agents_with_prior_verified_critical_violations": 0,
+            "selected_prior_verified_critical_violations": 0,
         }
     successes = sum(bool(row["task_success"]) for row in rows)
     selected_assertions = sum(row["selected_assertions"] for row in rows)
@@ -67,6 +69,14 @@ def _task_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         ),
         "selected_prior_insufficient_evidence_assertions": sum(
             row["selected_prior_insufficient_evidence_assertions"]
+            for row in rows
+        ),
+        "selected_agents_with_prior_verified_critical_violations": sum(
+            row.get("selected_prior_verified_critical_violations", 0) > 0
+            for row in rows
+        ),
+        "selected_prior_verified_critical_violations": sum(
+            row.get("selected_prior_verified_critical_violations", 0)
             for row in rows
         ),
     }
@@ -217,6 +227,11 @@ def evaluate_routing_decisions(
                     }
                 ),
                 "selected_prior_insufficient_evidence_assertions": prior_insufficient,
+                "selected_prior_verified_critical_violations": (
+                    selected_history.get("verified_critical_violations", 0)
+                    if isinstance(selected_history, dict)
+                    else 0
+                ),
             }
         )
     missing_decisions = set(sidecars) - seen_decisions

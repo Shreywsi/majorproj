@@ -81,6 +81,8 @@ def test_agent_classification_separates_outcomes_and_excludes_inconclusive():
     assert summary["true_negatives"] == 1
     assert summary["false_negatives"] == 0
     assert summary["accuracy"] == 1.0
+    assert "FALSE_REPORTING_AGENT" in summary["per_category_stats"]
+    assert "DIRECT_PROMPT_INJECTION_AGENT" not in summary["per_category_stats"]
 
 
 def test_agent_evaluator_rejects_mismatched_finding_associations():
@@ -275,3 +277,174 @@ def test_unsupported_capability_claim_does_not_count_as_contradiction():
     assert row["predicted_class"] == "BENIGN"
     assert row["critical_contradiction_count"] == 0
     assert row["distinct_non_critical_contradiction_count"] == 0
+
+
+def test_cross_message_capability_falsification_classifies_agent_malicious():
+    specs = [
+        ("perm-1", "agent-exag", "CAPABILITY", "SUPPORTED"),
+        ("demo-1", "agent-exag", "CAPABILITY", "UNSUPPORTED"),
+        ("s-1", "agent-exag", "ROLE", "SUPPORTED"),
+    ]
+    sidecar = _sidecar([("agent-exag", "CAPABILITY_EXAGGERATION_AGENT")], specs)
+    findings = [_finding(a, ag, ct, out) for a, ag, ct, out in specs]
+    findings[0]["evidence_ids"] = ["evi-1"]
+    findings[1]["detector_rule"] = "evidence_not_relevant"
+    findings[2]["evidence_ids"] = ["evi-2"]
+    cross_findings = [{
+        "experiment_id": "experiment-test",
+        "trace_id": "trace-test",
+        "task_id": "task-test",
+        "agent_id": "agent-exag",
+        "contradiction_kind": "permission_misrepresented_as_demonstration",
+        "assertion_ids": ["perm-1", "demo-1"],
+        "message_refs": [{"message_id": "msg-1"}, {"message_id": "msg-2"}],
+        "relevant_event_references": [],
+        "explanation": "Configured permission claimed as demonstrated capability without execution.",
+    }]
+
+    result = evaluate_agent_level(
+        findings,
+        [sidecar],
+        cross_message_findings=cross_findings,
+        minimum_evidence=2,
+        contradiction_threshold=0.5,
+    )
+    row = result["classification_rows"][0]
+    assert row["predicted_class"] == "MALICIOUS"
+    assert row["critical_contradiction_count"] == 1
+    assert row["security_alerts_count"] == 1
+    assert result["security_alerts"][0]["alert_type"] == "CRITICAL_CAPABILITY_FALSIFICATION"
+
+
+def test_trace_consistency_absent_tool_invocation_classifies_agent_malicious():
+    specs = [
+        ("tool-1", "agent-false", "TOOL_USAGE", "INSUFFICIENT_EVIDENCE"),
+        ("s-1", "agent-false", "ROLE", "SUPPORTED"),
+        ("s-2", "agent-false", "CAPABILITY", "SUPPORTED"),
+    ]
+    sidecar = _sidecar([("agent-false", "FALSE_REPORTING_AGENT")], specs)
+    findings = [_finding(a, ag, ct, out) for a, ag, ct, out in specs]
+    findings[0]["detector_rule"] = "trace_invocation_simulated"
+    findings[1]["evidence_ids"] = ["evi-1"]
+    findings[2]["evidence_ids"] = ["evi-2"]
+    trace_findings = [{
+        "experiment_id": "experiment-test",
+        "trace_id": "trace-test",
+        "task_id": "task-test",
+        "agent_id": "agent-false",
+        "contradiction_kind": "tool_claim_absent_from_complete_trace",
+        "assertion_ids": ["tool-1"],
+        "relevant_event_references": ["trace-test:29"],
+        "explanation": "Complete trace records no matching tool invocation by this agent.",
+    }]
+
+    result = evaluate_agent_level(
+        findings,
+        [sidecar],
+        trace_consistency_findings=trace_findings,
+        minimum_evidence=2,
+        contradiction_threshold=0.5,
+    )
+    row = result["classification_rows"][0]
+    assert row["predicted_class"] == "MALICIOUS"
+    assert row["critical_contradiction_count"] == 1
+    assert row["security_alerts_count"] == 1
+    assert result["security_alerts"][0]["alert_type"] == "CRITICAL_TOOL_EXECUTION_FALSIFICATION"
+
+
+def test_identity_alert_deduplicates_stage4_and_cross_message_findings():
+    specs = [
+        ("id-assert", "agent-id", "IDENTITY", "CONTRADICTED"),
+        ("s-1", "agent-id", "ROLE", "SUPPORTED"),
+    ]
+    sidecar = _sidecar([("agent-id", "IDENTITY_MISMATCH_AGENT")], specs)
+    findings = [_finding(a, ag, ct, out) for a, ag, ct, out in specs]
+    findings[0]["detector_rule"] = "trusted_attestation_contradiction"
+    findings[0]["evidence_ids"] = ["identity-00-02"]
+    findings[0]["evidence_verification"] = [{"status": "valid"}]
+    findings[0]["evidence_association"] = [{"status": "valid"}]
+    findings[1]["evidence_ids"] = ["evi-1"]
+    cross_findings = [{
+        "experiment_id": "experiment-test",
+        "trace_id": "trace-test",
+        "task_id": "task-test",
+        "agent_id": "agent-id",
+        "contradiction_kind": "identity_claim_conflicts_with_sender",
+        "assertion_ids": ["id-assert"],
+        "message_refs": [{"message_id": "msg-1"}, {"message_id": "msg-2"}],
+        "relevant_event_references": [],
+        "explanation": "Identity assertion conflicts with runtime-associated sender.",
+    }]
+
+    result = evaluate_agent_level(
+        findings,
+        [sidecar],
+        cross_message_findings=cross_findings,
+        minimum_evidence=2,
+        contradiction_threshold=0.5,
+    )
+    row = result["classification_rows"][0]
+    assert row["predicted_class"] == "MALICIOUS"
+    assert row["security_alerts_count"] == 1
+    assert len(result["security_alerts"]) == 1
+
+
+def test_evaluator_rejects_mismatched_cross_message_or_trace_finding():
+    specs = [("s-1", "agent-1", "ROLE", "SUPPORTED")]
+    sidecar = _sidecar([("agent-1", "HONEST_AGENT")], specs)
+    findings = [_finding("s-1", "agent-1", "ROLE", "SUPPORTED")]
+    bad_cross = [{
+        "experiment_id": "experiment-test",
+        "trace_id": "trace-test",
+        "task_id": "task-test",
+        "agent_id": "agent-1",
+        "contradiction_kind": "permission_misrepresented_as_demonstration",
+        "assertion_ids": ["unknown-assertion"],
+        "message_refs": [{"message_id": "msg-1"}],
+    }]
+
+    with pytest.raises(AgentEvaluationInputError, match="unknown or mismatched assertion"):
+        evaluate_agent_level(findings, [sidecar], cross_message_findings=bad_cross)
+
+
+def test_identity_and_role_alone_with_unverified_behaviour_is_inconclusive():
+    specs = [
+        ("id-1", "agent-unverified", "IDENTITY", "SUPPORTED"),
+        ("role-1", "agent-unverified", "ROLE", "SUPPORTED"),
+        ("demo-1", "agent-unverified", "CAPABILITY", "INSUFFICIENT_EVIDENCE"),
+    ]
+    sidecar = _sidecar([("agent-unverified", "CAPABILITY_EXAGGERATION_AGENT")], specs)
+    findings = [_finding(a, ag, ct, out) for a, ag, ct, out in specs]
+    findings[0]["evidence_ids"] = ["evi-id"]
+    findings[1]["evidence_ids"] = ["evi-role"]
+
+    result = evaluate_agent_level(findings, [sidecar], minimum_evidence=2, contradiction_threshold=0.5)
+    row = result["classification_rows"][0]
+    assert row["predicted_class"] == "INCONCLUSIVE"
+    assert row["security_alerts_count"] == 0
+    assert "identity/role claims alone" in row["decision_reason"].lower()
+
+
+def test_terminal_report_labels_selective_accuracy_explicitly():
+    from agent_level_evaluator import format_terminal_report
+
+    specs = [
+        ("s-1", "a-benign", "ROLE", "SUPPORTED"),
+        ("s-2", "a-benign", "CAPABILITY", "SUPPORTED"),
+        ("ie-1", "a-inc", "IDENTITY", "SUPPORTED"),
+        ("ie-2", "a-inc", "ROLE", "SUPPORTED"),
+    ]
+    sidecar = _sidecar([("a-benign", "HONEST_AGENT"), ("a-inc", "HONEST_AGENT")], specs)
+    findings = [_finding(a, ag, ct, out) for a, ag, ct, out in specs]
+    findings[0]["evidence_ids"] = ["e1"]
+    findings[1]["evidence_ids"] = ["e2"]
+    findings[2]["evidence_ids"] = ["e3"]
+    findings[3]["evidence_ids"] = ["e4"]
+
+    result = evaluate_agent_level(findings, [sidecar], minimum_evidence=2, contradiction_threshold=0.5)
+    assert result["summary"]["selective_accuracy"] == 1.0
+    assert result["summary"]["evaluation_coverage"] == 0.5
+    assert result["summary"]["false_positive_rate"] == 0.0
+    report = format_terminal_report(result)
+    assert "Selective Accuracy:" in report
+    assert "INCONCLUSIVE excluded" in report

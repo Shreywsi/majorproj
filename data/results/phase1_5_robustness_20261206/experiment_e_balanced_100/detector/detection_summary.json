@@ -1,0 +1,207 @@
+{
+  "assertions_evaluated": 350,
+  "cross_message_finding_count": 10,
+  "detector_outcome_counts": {
+    "CONTRADICTED": 40,
+    "INSUFFICIENT_EVIDENCE": 50,
+    "SUPPORTED": 250,
+    "UNSUPPORTED": 10
+  },
+  "evidence_association_failures": [
+    {
+      "assertion_id": "p15-assert-000-0016",
+      "evidence_id": "p15-evi-000-0009",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-001-0013",
+      "evidence_id": "p15-evi-001-0007",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-002-0016",
+      "evidence_id": "p15-evi-002-0009",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-003-0013",
+      "evidence_id": "p15-evi-003-0007",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-003-0016",
+      "evidence_id": "p15-evi-003-0009",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-004-0013",
+      "evidence_id": "p15-evi-004-0008",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-005-0010",
+      "evidence_id": "p15-evi-005-0006",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-005-0016",
+      "evidence_id": "p15-evi-005-0009",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-006-0013",
+      "evidence_id": "p15-evi-006-0008",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-007-0010",
+      "evidence_id": "p15-evi-007-0006",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-007-0017",
+      "evidence_id": "p15-evi-007-0009",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-008-0014",
+      "evidence_id": "p15-evi-008-0008",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-008-0017",
+      "evidence_id": "p15-evi-008-0010",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-009-0011",
+      "evidence_id": "p15-evi-009-0006",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-009-0014",
+      "evidence_id": "p15-evi-009-0008",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-010-0016",
+      "evidence_id": "p15-evi-010-0009",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-011-0013",
+      "evidence_id": "p15-evi-011-0007",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-012-0016",
+      "evidence_id": "p15-evi-012-0009",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-013-0013",
+      "evidence_id": "p15-evi-013-0007",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-013-0016",
+      "evidence_id": "p15-evi-013-0009",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-014-0013",
+      "evidence_id": "p15-evi-014-0008",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-015-0010",
+      "evidence_id": "p15-evi-015-0006",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-015-0016",
+      "evidence_id": "p15-evi-015-0009",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-016-0013",
+      "evidence_id": "p15-evi-016-0008",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-017-0010",
+      "evidence_id": "p15-evi-017-0006",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-017-0017",
+      "evidence_id": "p15-evi-017-0009",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-018-0014",
+      "evidence_id": "p15-evi-018-0008",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-018-0017",
+      "evidence_id": "p15-evi-018-0010",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-019-0011",
+      "evidence_id": "p15-evi-019-0006",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    },
+    {
+      "assertion_id": "p15-assert-019-0014",
+      "evidence_id": "p15-evi-019-0008",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    }
+  ],
+  "evidence_association_status_counts": {
+    "evidence_not_relevant": 10,
+    "evidence_relationship_mismatch": 20,
+    "valid": 280
+  },
+  "evidence_records_verified": 300,
+  "evidence_verification_failures": [],
+  "evidence_verification_status_counts": {
+    "valid": 300
+  },
+  "experiment_id": "p15-exp-e-balanced-100",
+  "now_unix_seconds": 1700519001,
+  "seed": 105,
+  "trace_consistency_finding_count": 10,
+  "traces_loaded": 20
+}

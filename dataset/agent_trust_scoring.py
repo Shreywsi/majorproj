@@ -91,6 +91,9 @@ class AgentTrustHistory:
     identity_verified: int = 0
     cross_message_checks: int = 0
     cross_message_findings: int = 0
+    trace_consistency_checks: int = 0
+    trace_consistency_findings: int = 0
+    verified_critical_violations: int = 0
     capabilities: tuple[CapabilityObservation, ...] = ()
 
     def __post_init__(self) -> None:
@@ -108,6 +111,9 @@ class AgentTrustHistory:
             "identity_verified",
             "cross_message_checks",
             "cross_message_findings",
+            "trace_consistency_checks",
+            "trace_consistency_findings",
+            "verified_critical_violations",
         ):
             value = getattr(self, field)
             if not isinstance(value, int) or isinstance(value, bool) or value < 0:
@@ -118,6 +124,8 @@ class AgentTrustHistory:
             raise ValueError("identity_verified cannot exceed identity_checks.")
         if self.cross_message_findings > self.cross_message_checks:
             raise ValueError("cross-message findings cannot exceed checks.")
+        if self.trace_consistency_findings > self.trace_consistency_checks:
+            raise ValueError("trace-consistency findings cannot exceed checks.")
         if any(not isinstance(item, CapabilityObservation) for item in self.capabilities):
             raise ValueError("capabilities must contain CapabilityObservation values.")
 
@@ -144,6 +152,9 @@ class TrustScore:
     identity_verified: int
     cross_message_checks: int
     cross_message_findings: int
+    trace_consistency_checks: int = 0
+    trace_consistency_findings: int = 0
+    verified_critical_violations: int = 0
 
 
 def _validate_counts(
@@ -246,6 +257,9 @@ def score_agent_trust(
         identity_verified=history.identity_verified,
         cross_message_checks=history.cross_message_checks,
         cross_message_findings=history.cross_message_findings,
+        trace_consistency_checks=history.trace_consistency_checks,
+        trace_consistency_findings=history.trace_consistency_findings,
+        verified_critical_violations=history.verified_critical_violations,
     )
 
 

@@ -1,0 +1,39 @@
+{
+  "assertions_evaluated": 24,
+  "cross_message_finding_count": 1,
+  "detector_outcome_counts": {
+    "CONTRADICTED": 0,
+    "INSUFFICIENT_EVIDENCE": 6,
+    "SUPPORTED": 16,
+    "UNSUPPORTED": 2
+  },
+  "evidence_association_failures": [
+    {
+      "assertion_id": "p15-assert-000-0009",
+      "evidence_id": "p15-evi-000-0002",
+      "reason": "Evidence agent does not match the assertion agent.",
+      "status": "identity_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-000-0012",
+      "evidence_id": "p15-evi-000-0006",
+      "reason": "Evidence scope does not match the assertion scope.",
+      "status": "scope_mismatch"
+    }
+  ],
+  "evidence_association_status_counts": {
+    "identity_mismatch": 1,
+    "scope_mismatch": 1,
+    "valid": 18
+  },
+  "evidence_records_verified": 19,
+  "evidence_verification_failures": [],
+  "evidence_verification_status_counts": {
+    "valid": 19
+  },
+  "experiment_id": "p15-exp-d-boundary-cases",
+  "now_unix_seconds": 1700501001,
+  "seed": 104,
+  "trace_consistency_finding_count": 1,
+  "traces_loaded": 2
+}

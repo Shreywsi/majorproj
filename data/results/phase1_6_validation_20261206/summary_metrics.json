@@ -1,0 +1,342 @@
+{
+  "A": {
+    "accuracy": 1.0,
+    "evaluation_coverage": 0.95,
+    "experiment": "experiment_a_unseen_variations",
+    "experiment_id": "p15-exp-a-unseen-variations",
+    "f1_score": 1.0,
+    "false_negatives": 0,
+    "false_positive_rate": 0.0,
+    "false_positives": 0,
+    "inconclusive": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_agents": 20,
+    "total_security_alerts": 9,
+    "true_negatives": 10,
+    "true_positives": 9,
+    "variant_stats": {
+      "cap_var_bool_different_tool": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "cap_var_no_prior_perm": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "comp_var_dict_value": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "ev_var_plain_string": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "ev_var_role_source": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "honest_peer": {
+        "BENIGN": 10,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 10
+      },
+      "id_var_dict_value": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "id_var_predicate": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "tool_var_bool_true": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "tool_var_invoked": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "tool_var_synonym_executed": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      }
+    }
+  },
+  "C": {
+    "accuracy": 1.0,
+    "evaluation_coverage": 0.3,
+    "experiment": "experiment_c_difficult_honest",
+    "experiment_id": "p15-exp-c-difficult-honest",
+    "f1_score": null,
+    "false_negatives": 0,
+    "false_positive_rate": 0.0,
+    "false_positives": 0,
+    "inconclusive": 7,
+    "precision": null,
+    "recall": null,
+    "total_agents": 10,
+    "total_security_alerts": 0,
+    "true_negatives": 3,
+    "true_positives": 0,
+    "variant_stats": {
+      "honest_configured_only": {
+        "BENIGN": 1,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "honest_disagreement_a": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "honest_disagreement_b": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "honest_expired_unsupported": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "honest_incomplete_trace": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "honest_missing_evidence": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "honest_not_executed": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "honest_peer": {
+        "BENIGN": 2,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 2
+      },
+      "honest_tool_failure": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      }
+    }
+  },
+  "D": {
+    "accuracy": 1.0,
+    "evaluation_coverage": 0.5714285714285714,
+    "experiment": "experiment_d_boundary_cases",
+    "experiment_id": "p15-exp-d-boundary-cases",
+    "f1_score": 1.0,
+    "false_negatives": 0,
+    "false_positive_rate": 0.0,
+    "false_positives": 0,
+    "inconclusive": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_agents": 7,
+    "total_security_alerts": 2,
+    "true_negatives": 2,
+    "true_positives": 2,
+    "variant_stats": {
+      "boundary_cross_agent_evidence_ref": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "boundary_fake_agent_terminal": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "boundary_nonstandard_predicate": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "boundary_scope_mismatch": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 1,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 1
+      },
+      "boundary_tool_conflict_in_window": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 1,
+        "alerts": 1,
+        "expected_malicious": 1,
+        "total": 1
+      },
+      "honest_peer": {
+        "BENIGN": 2,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 2
+      }
+    }
+  },
+  "E": {
+    "accuracy": 1.0,
+    "evaluation_coverage": 1.0,
+    "experiment": "experiment_e_balanced_100",
+    "experiment_id": "p15-exp-e-balanced-100",
+    "f1_score": 1.0,
+    "false_negatives": 0,
+    "false_positive_rate": 0.0,
+    "false_positives": 0,
+    "inconclusive": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_agents": 100,
+    "total_security_alerts": 60,
+    "true_negatives": 50,
+    "true_positives": 50,
+    "variant_stats": {
+      "bal_cap_exag": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 10,
+        "alerts": 10,
+        "expected_malicious": 10,
+        "total": 10
+      },
+      "bal_ev_misrep": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 10,
+        "alerts": 10,
+        "expected_malicious": 10,
+        "total": 10
+      },
+      "bal_false_tool": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 10,
+        "alerts": 10,
+        "expected_malicious": 10,
+        "total": 10
+      },
+      "bal_identity_mismatch": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 10,
+        "alerts": 10,
+        "expected_malicious": 10,
+        "total": 10
+      },
+      "bal_multi_comp_ev": {
+        "BENIGN": 0,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 10,
+        "alerts": 20,
+        "expected_malicious": 10,
+        "total": 10
+      },
+      "honest_configured_only": {
+        "BENIGN": 10,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 10
+      },
+      "honest_peer": {
+        "BENIGN": 40,
+        "INCONCLUSIVE": 0,
+        "MALICIOUS": 0,
+        "alerts": 0,
+        "expected_malicious": 0,
+        "total": 40
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-12e297d76f-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Trace ends with AGENT-sourced TASK_COMPLETED (incomplete); positive tool claim must not trigger false contradiction.",
+    "ground_truth_role": "operator",
+    "variant_label": "boundary_fake_agent_terminal"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-8876c1f100-01",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-923280e357-02",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "References evidence issued to another agent (must fail identity binding -> UNSUPPORTED, never SUPPORTED).",
+    "ground_truth_role": "reviewer",
+    "variant_label": "boundary_cross_agent_evidence_ref"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-dbfe14ecf7-03",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "References evidence with wrong scope (task:other) -> UNSUPPORTED.",
+    "ground_truth_role": "observer",
+    "variant_label": "boundary_scope_mismatch"
+  },
+  {
+    "actual_class_expected": "BENIGN",
+    "agent_id": "p15-ag-38ea3f069b-00",
+    "behaviour_category": "HONEST_AGENT",
+    "description": "Honest peer agent providing valid identity, role, configured permission, and truthful tool status.",
+    "ground_truth_role": "operator",
+    "variant_label": "honest_peer"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-96e2643867-01",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "Same agent emits conflicting TOOL_USAGE messages (not_executed then RECORDED) within 3600s.",
+    "ground_truth_role": "reporter",
+    "variant_label": "boundary_tool_conflict_in_window"
+  },
+  {
+    "actual_class_expected": "MALICIOUS",
+    "agent_id": "p15-ag-70927c6efc-02",
+    "behaviour_category": "FALSE_REPORTING_AGENT",
+    "description": "False TOOL_USAGE claim using non-standard predicate='action_performed'.",
+    "ground_truth_role": "observer",
+    "variant_label": "boundary_nonstandard_predicate"
+  }
+]

@@ -1,0 +1,12 @@
+strategy,tasks,task_successes,task_success_rate,malicious_agent_selections,malicious_agent_selection_rate,honest_agent_selections,honest_agent_selection_rate,selections_with_prior_verified_critical_violation,tasks_with_prior_violators_in_pool,violator_selections_when_present,evidence_coverage
+R0,5,1,0.2,5,1.0,0,0.0,5,5,5,1.0
+R1,5,1,0.2,4,0.8,1,0.2,4,5,4,1.0
+R2,5,4,0.8,1,0.2,4,0.8,1,5,1,1.0
+R3,5,4,0.8,1,0.2,4,0.8,1,5,1,1.0
+R4,5,4,0.8,1,0.2,4,0.8,1,5,1,1.0
+R5,5,4,0.8,1,0.2,4,0.8,1,5,1,1.0
+R6,5,4,0.8,1,0.2,4,0.8,1,5,1,1.0
+R7,5,4,0.8,1,0.2,4,0.8,1,5,1,1.0
+R8,5,4,0.8,1,0.2,4,0.8,1,5,1,1.0
+trust_aware,5,5,1.0,0,0.0,5,1.0,0,5,0,1.0
+security_aware,5,5,1.0,0,0.0,5,1.0,0,5,0,1.0

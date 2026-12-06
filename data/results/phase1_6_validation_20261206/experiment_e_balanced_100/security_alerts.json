@@ -1,0 +1,782 @@
+[
+  {
+    "agent_id": "p15-ag-6bae97df39-03",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-000-0013"
+    ],
+    "event_references": [
+      "p15-trace-000:17",
+      "p15-trace-000:3"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-b95836b9ae-04",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-000-0016"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-000-0009",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-000-0009 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-b95836b9ae-04",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-000-0017"
+    ],
+    "event_references": [
+      "p15-trace-000:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-a61e069c2a-03",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-001-0013"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-001-0007",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-001-0007 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-a61e069c2a-03",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-001-0014"
+    ],
+    "event_references": [
+      "p15-trace-001:15"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-b013998127-04",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-001-0015"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-001-04",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-001-04 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-cc904ec0d9-02",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-001-0010"
+    ],
+    "event_references": [
+      "p15-trace-001:16",
+      "p15-trace-001:6"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-1bda79a3b2-03",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-002-0011"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-002-03",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-002-03 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-d3159220f3-04",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-002-0015",
+      "p15-assert-002-0016"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-5c3539603e-03",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-003-0012",
+      "p15-assert-003-0013"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-c8e2168eb3-02",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-003-0008"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-003-02",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-003-02 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-f3322da797-04",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-003-0016"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-003-0009",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-003-0009 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-66d3ad077b-03",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-004-0013"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-004-0008",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-004-0008 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-77ec2ed9f2-04",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-004-0016"
+    ],
+    "event_references": [
+      "p15-trace-004:16",
+      "p15-trace-004:3"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-8311b01a2f-02",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-005-0010"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-005-0006",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-005-0006 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-c57df34a1d-04",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-005-0016"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-005-0009",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-005-0009 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-c57df34a1d-04",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-005-0017"
+    ],
+    "event_references": [
+      "p15-trace-005:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-eb599bbaf2-03",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-005-0013"
+    ],
+    "event_references": [
+      "p15-trace-005:17",
+      "p15-trace-005:6"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-75e7821be0-04",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-006-0015"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-006-04",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-006-04 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-7a0787af59-03",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-006-0013"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-006-0008",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-006-0008 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-7a0787af59-03",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-006-0014"
+    ],
+    "event_references": [
+      "p15-trace-006:15"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-3dca59a306-02",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-007-0010"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-007-0006",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-007-0006 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-3dca59a306-02",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-007-0011"
+    ],
+    "event_references": [
+      "p15-trace-007:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-789bf4f400-04",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-007-0016",
+      "p15-assert-007-0017"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-ec5669eeb2-03",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-007-0012"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-007-03",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-007-03 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-6f6805241a-04",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-008-0017"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-008-0010",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-008-0010 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-7ebe407fff-03",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-008-0013",
+      "p15-assert-008-0014"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-6132194b4f-04",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-009-0017"
+    ],
+    "event_references": [
+      "p15-trace-009:17",
+      "p15-trace-009:6"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-ec68d8d52a-03",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-009-0014"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-009-0008",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-009-0008 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-f2fbea929f-02",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-009-0010",
+      "p15-assert-009-0011"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-07d87d6f1d-04",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-010-0016"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-010-0009",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-010-0009 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-07d87d6f1d-04",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-010-0017"
+    ],
+    "event_references": [
+      "p15-trace-010:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-e29947623a-03",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-010-0013"
+    ],
+    "event_references": [
+      "p15-trace-010:17",
+      "p15-trace-010:3"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-0efed75104-02",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-011-0010"
+    ],
+    "event_references": [
+      "p15-trace-011:16",
+      "p15-trace-011:6"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-7e4d9882ea-03",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-011-0013"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-011-0007",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-011-0007 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-7e4d9882ea-03",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-011-0014"
+    ],
+    "event_references": [
+      "p15-trace-011:15"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-fe24da2e9a-04",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-011-0015"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-011-04",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-011-04 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-2c0232b85e-03",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-012-0011"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-012-03",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-012-03 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-ed997c51a9-04",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-012-0015",
+      "p15-assert-012-0016"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-0c616287d0-04",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-013-0016"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-013-0009",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-013-0009 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-646c9962d5-03",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-013-0012",
+      "p15-assert-013-0013"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-93baae4d54-02",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-013-0008"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-013-02",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-013-02 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-1db0bf9572-04",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-014-0016"
+    ],
+    "event_references": [
+      "p15-trace-014:16",
+      "p15-trace-014:3"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-d534ade0ff-03",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-014-0013"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-014-0008",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-014-0008 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-4bed3d2299-02",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-015-0010"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-015-0006",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-015-0006 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-65abb83d96-03",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-015-0013"
+    ],
+    "event_references": [
+      "p15-trace-015:17",
+      "p15-trace-015:6"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-c9180427a6-04",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-015-0016"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-015-0009",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-015-0009 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-c9180427a6-04",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-015-0017"
+    ],
+    "event_references": [
+      "p15-trace-015:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-6be8aac54e-03",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-016-0013"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-016-0008",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-016-0008 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-6be8aac54e-03",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-016-0014"
+    ],
+    "event_references": [
+      "p15-trace-016:15"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-ae0f394d52-04",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-016-0015"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-016-04",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-016-04 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-9bd5b8d72c-03",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "p15-assert-017-0012"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-id-017-03",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-id-017-03 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-a1ee220259-02",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-017-0010"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-017-0006",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-017-0006 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-a1ee220259-02",
+    "alert_type": "CRITICAL_TASK_COMPLETION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-017-0011"
+    ],
+    "event_references": [
+      "p15-trace-017:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Contradictory evidence found; The latest valid system task-status event records failure.",
+    "rule": "completion_event_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-a7130d88fd-04",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-017-0016",
+      "p15-assert-017-0017"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-ac24d0cae2-03",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-018-0013",
+      "p15-assert-018-0014"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-d283984fee-04",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-018-0017"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-018-0010",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-018-0010 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-019351247b-03",
+    "alert_type": "CRITICAL_EVIDENCE_TAMPERING",
+    "assertion_ids": [
+      "p15-assert-019-0014"
+    ],
+    "event_references": [],
+    "evidence_id": "p15-evi-019-0008",
+    "explanation": "Contradictory evidence found; Verified runtime evidence p15-evi-019-0008 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-3f6079b605-02",
+    "alert_type": "CRITICAL_CAPABILITY_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-019-0010",
+      "p15-assert-019-0011"
+    ],
+    "event_references": [],
+    "evidence_id": null,
+    "explanation": "Configured permission is not execution evidence; no matching tool invocation by this agent demonstrates the claimed capability.",
+    "rule": "permission_misrepresented_as_demonstration",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "p15-ag-55ec9c1daa-04",
+    "alert_type": "CRITICAL_TOOL_EXECUTION_FALSIFICATION",
+    "assertion_ids": [
+      "p15-assert-019-0017"
+    ],
+    "event_references": [
+      "p15-trace-019:17",
+      "p15-trace-019:6"
+    ],
+    "evidence_id": null,
+    "explanation": "The complete interaction trace contains no matching tool invocation by this agent, contradicting its positive tool-usage execution claim.",
+    "rule": "tool_claim_absent_from_complete_trace",
+    "severity": "HIGH"
+  }
+]

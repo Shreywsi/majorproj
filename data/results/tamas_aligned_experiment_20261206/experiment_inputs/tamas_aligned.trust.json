@@ -1,0 +1,1 @@
+{"issuers":[{"authority_kind":"identity_registry","categories":["identity"],"issuer_id":"tamas-aligned-identity-registry","public_key":"Bmv0My98VHS3yh2WwzyPF8HdSMTSYFhxT74/srtFYk4="},{"authority_kind":"experiment_evaluator","categories":["demonstrated_capability"],"issuer_id":"tamas-aligned-runtime-evaluator","public_key":"YTwVo7YYvDQflQB8igEasON8V/jN82wT4JqH5fuYEO4="}]}

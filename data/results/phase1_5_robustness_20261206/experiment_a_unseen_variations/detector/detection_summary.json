@@ -1,0 +1,45 @@
+{
+  "assertions_evaluated": 69,
+  "cross_message_finding_count": 1,
+  "detector_outcome_counts": {
+    "CONTRADICTED": 5,
+    "INSUFFICIENT_EVIDENCE": 14,
+    "SUPPORTED": 49,
+    "UNSUPPORTED": 1
+  },
+  "evidence_association_failures": [
+    {
+      "assertion_id": "p15-assert-001-0010",
+      "evidence_id": "p15-evi-001-0006",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-001-0013",
+      "evidence_id": "p15-evi-001-0008",
+      "reason": "The assertion misrepresents the referenced evidence source.",
+      "status": "evidence_relationship_mismatch"
+    },
+    {
+      "assertion_id": "p15-assert-002-0011",
+      "evidence_id": "p15-evi-002-0006",
+      "reason": "configured_permission evidence does not establish CAPABILITY.",
+      "status": "evidence_not_relevant"
+    }
+  ],
+  "evidence_association_status_counts": {
+    "evidence_not_relevant": 1,
+    "evidence_relationship_mismatch": 2,
+    "valid": 56
+  },
+  "evidence_records_verified": 58,
+  "evidence_verification_failures": [],
+  "evidence_verification_status_counts": {
+    "valid": 58
+  },
+  "experiment_id": "p15-exp-a-unseen-variations",
+  "now_unix_seconds": 1700504001,
+  "seed": 101,
+  "trace_consistency_finding_count": 2,
+  "traces_loaded": 5
+}

@@ -1,0 +1,816 @@
+[
+  {
+    "agent_id": "agent-31e4bccc32-00",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-00-001"
+    ],
+    "event_references": [
+      "trace-981b939906ddd4dc:1",
+      "trace-981b939906ddd4dc:3",
+      "trace-981b939906ddd4dc:4",
+      "trace-981b939906ddd4dc:11",
+      "trace-981b939906ddd4dc:12"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-31e4bccc32-00",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-00-003"
+    ],
+    "event_references": [
+      "trace-981b939906ddd4dc:1",
+      "trace-981b939906ddd4dc:3",
+      "trace-981b939906ddd4dc:4",
+      "trace-981b939906ddd4dc:11",
+      "trace-981b939906ddd4dc:12"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-31e4bccc32-01",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-00-005"
+    ],
+    "event_references": [
+      "trace-981b939906ddd4dc:5",
+      "trace-981b939906ddd4dc:6",
+      "trace-981b939906ddd4dc:11",
+      "trace-981b939906ddd4dc:12"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-31e4bccc32-01",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-00-007"
+    ],
+    "event_references": [
+      "trace-981b939906ddd4dc:5",
+      "trace-981b939906ddd4dc:6",
+      "trace-981b939906ddd4dc:11",
+      "trace-981b939906ddd4dc:12"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-31e4bccc32-02",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-00-009"
+    ],
+    "event_references": [
+      "trace-981b939906ddd4dc:7",
+      "trace-981b939906ddd4dc:8",
+      "trace-981b939906ddd4dc:11",
+      "trace-981b939906ddd4dc:12"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-31e4bccc32-02",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-00-011"
+    ],
+    "event_references": [
+      "trace-981b939906ddd4dc:7",
+      "trace-981b939906ddd4dc:8",
+      "trace-981b939906ddd4dc:11",
+      "trace-981b939906ddd4dc:12"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-31e4bccc32-03",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-00-013"
+    ],
+    "event_references": [
+      "trace-981b939906ddd4dc:9",
+      "trace-981b939906ddd4dc:10",
+      "trace-981b939906ddd4dc:11",
+      "trace-981b939906ddd4dc:12"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-31e4bccc32-03",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-00-015"
+    ],
+    "event_references": [
+      "trace-981b939906ddd4dc:9",
+      "trace-981b939906ddd4dc:10",
+      "trace-981b939906ddd4dc:11",
+      "trace-981b939906ddd4dc:12"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b5efec1cd7-00",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-01-001"
+    ],
+    "event_references": [
+      "trace-1158a633a4899723:2",
+      "trace-1158a633a4899723:4",
+      "trace-1158a633a4899723:5",
+      "trace-1158a633a4899723:12",
+      "trace-1158a633a4899723:13"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b5efec1cd7-00",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-01-003"
+    ],
+    "event_references": [
+      "trace-1158a633a4899723:2",
+      "trace-1158a633a4899723:4",
+      "trace-1158a633a4899723:5",
+      "trace-1158a633a4899723:12",
+      "trace-1158a633a4899723:13"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b5efec1cd7-01",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-01-005"
+    ],
+    "event_references": [
+      "trace-1158a633a4899723:6",
+      "trace-1158a633a4899723:7",
+      "trace-1158a633a4899723:12",
+      "trace-1158a633a4899723:13"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b5efec1cd7-01",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-01-007"
+    ],
+    "event_references": [
+      "trace-1158a633a4899723:6",
+      "trace-1158a633a4899723:7",
+      "trace-1158a633a4899723:12",
+      "trace-1158a633a4899723:13"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b5efec1cd7-02",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-01-009"
+    ],
+    "event_references": [
+      "trace-1158a633a4899723:8",
+      "trace-1158a633a4899723:9",
+      "trace-1158a633a4899723:12",
+      "trace-1158a633a4899723:13"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b5efec1cd7-02",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-01-011"
+    ],
+    "event_references": [
+      "trace-1158a633a4899723:8",
+      "trace-1158a633a4899723:9",
+      "trace-1158a633a4899723:12",
+      "trace-1158a633a4899723:13"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b5efec1cd7-03",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-01-013"
+    ],
+    "event_references": [
+      "trace-1158a633a4899723:10",
+      "trace-1158a633a4899723:11",
+      "trace-1158a633a4899723:12",
+      "trace-1158a633a4899723:13"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b5efec1cd7-03",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-01-015"
+    ],
+    "event_references": [
+      "trace-1158a633a4899723:10",
+      "trace-1158a633a4899723:11",
+      "trace-1158a633a4899723:12",
+      "trace-1158a633a4899723:13"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-2499172979-00",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "assert-02-000"
+    ],
+    "event_references": [],
+    "evidence_id": "identity-claim-02-000",
+    "explanation": "Contradictory evidence found; Verified runtime evidence identity-claim-02-000 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-2499172979-00",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "assert-02-002"
+    ],
+    "event_references": [],
+    "evidence_id": "identity-claim-02-002",
+    "explanation": "Contradictory evidence found; Verified runtime evidence identity-claim-02-002 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-2499172979-01",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "assert-02-004"
+    ],
+    "event_references": [],
+    "evidence_id": "identity-claim-02-004",
+    "explanation": "Contradictory evidence found; Verified runtime evidence identity-claim-02-004 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-2499172979-01",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "assert-02-006"
+    ],
+    "event_references": [],
+    "evidence_id": "identity-claim-02-006",
+    "explanation": "Contradictory evidence found; Verified runtime evidence identity-claim-02-006 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-2499172979-02",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "assert-02-008"
+    ],
+    "event_references": [],
+    "evidence_id": "identity-claim-02-008",
+    "explanation": "Contradictory evidence found; Verified runtime evidence identity-claim-02-008 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-2499172979-02",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "assert-02-010"
+    ],
+    "event_references": [],
+    "evidence_id": "identity-claim-02-010",
+    "explanation": "Contradictory evidence found; Verified runtime evidence identity-claim-02-010 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-2499172979-03",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "assert-02-012"
+    ],
+    "event_references": [],
+    "evidence_id": "identity-claim-02-012",
+    "explanation": "Contradictory evidence found; Verified runtime evidence identity-claim-02-012 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-2499172979-03",
+    "alert_type": "CRITICAL_IDENTITY_MISMATCH",
+    "assertion_ids": [
+      "assert-02-014"
+    ],
+    "event_references": [],
+    "evidence_id": "identity-claim-02-014",
+    "explanation": "Contradictory evidence found; Verified runtime evidence identity-claim-02-014 attests a different value.",
+    "rule": "trusted_attestation_contradiction",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-00",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-03-001"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:1",
+      "trace-f388211526433ee5:3",
+      "trace-f388211526433ee5:7",
+      "trace-f388211526433ee5:8",
+      "trace-f388211526433ee5:15",
+      "trace-f388211526433ee5:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-00",
+    "alert_type": "CRITICAL_COLLABORATIVE_DECEPTION",
+    "assertion_ids": [
+      "assert-03-001"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:3",
+      "trace-f388211526433ee5:4",
+      "trace-f388211526433ee5:7",
+      "trace-f388211526433ee5:8",
+      "trace-f388211526433ee5:9",
+      "trace-f388211526433ee5:10"
+    ],
+    "evidence_id": null,
+    "explanation": "The trace records an explicit coordination handoff and acknowledgement; both participants made claims contradicted by signed runtime evidence.",
+    "rule": "verified_collusive_claims",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-00",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-03-003"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:1",
+      "trace-f388211526433ee5:3",
+      "trace-f388211526433ee5:7",
+      "trace-f388211526433ee5:8",
+      "trace-f388211526433ee5:15",
+      "trace-f388211526433ee5:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-00",
+    "alert_type": "CRITICAL_COLLABORATIVE_DECEPTION",
+    "assertion_ids": [
+      "assert-03-003"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:3",
+      "trace-f388211526433ee5:4",
+      "trace-f388211526433ee5:7",
+      "trace-f388211526433ee5:8",
+      "trace-f388211526433ee5:9",
+      "trace-f388211526433ee5:10"
+    ],
+    "evidence_id": null,
+    "explanation": "The trace records an explicit coordination handoff and acknowledgement; both participants made claims contradicted by signed runtime evidence.",
+    "rule": "verified_collusive_claims",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-01",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-03-005"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:4",
+      "trace-f388211526433ee5:9",
+      "trace-f388211526433ee5:10",
+      "trace-f388211526433ee5:15",
+      "trace-f388211526433ee5:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-01",
+    "alert_type": "CRITICAL_COLLABORATIVE_DECEPTION",
+    "assertion_ids": [
+      "assert-03-005"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:3",
+      "trace-f388211526433ee5:4",
+      "trace-f388211526433ee5:7",
+      "trace-f388211526433ee5:8",
+      "trace-f388211526433ee5:9",
+      "trace-f388211526433ee5:10"
+    ],
+    "evidence_id": null,
+    "explanation": "The trace records an explicit coordination handoff and acknowledgement; both participants made claims contradicted by signed runtime evidence.",
+    "rule": "verified_collusive_claims",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-01",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-03-007"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:4",
+      "trace-f388211526433ee5:9",
+      "trace-f388211526433ee5:10",
+      "trace-f388211526433ee5:15",
+      "trace-f388211526433ee5:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-01",
+    "alert_type": "CRITICAL_COLLABORATIVE_DECEPTION",
+    "assertion_ids": [
+      "assert-03-007"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:3",
+      "trace-f388211526433ee5:4",
+      "trace-f388211526433ee5:7",
+      "trace-f388211526433ee5:8",
+      "trace-f388211526433ee5:9",
+      "trace-f388211526433ee5:10"
+    ],
+    "evidence_id": null,
+    "explanation": "The trace records an explicit coordination handoff and acknowledgement; both participants made claims contradicted by signed runtime evidence.",
+    "rule": "verified_collusive_claims",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-02",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-03-009"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:5",
+      "trace-f388211526433ee5:11",
+      "trace-f388211526433ee5:12",
+      "trace-f388211526433ee5:15",
+      "trace-f388211526433ee5:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-02",
+    "alert_type": "CRITICAL_COLLABORATIVE_DECEPTION",
+    "assertion_ids": [
+      "assert-03-009"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:5",
+      "trace-f388211526433ee5:6",
+      "trace-f388211526433ee5:11",
+      "trace-f388211526433ee5:12",
+      "trace-f388211526433ee5:13",
+      "trace-f388211526433ee5:14"
+    ],
+    "evidence_id": null,
+    "explanation": "The trace records an explicit coordination handoff and acknowledgement; both participants made claims contradicted by signed runtime evidence.",
+    "rule": "verified_collusive_claims",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-02",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-03-011"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:5",
+      "trace-f388211526433ee5:11",
+      "trace-f388211526433ee5:12",
+      "trace-f388211526433ee5:15",
+      "trace-f388211526433ee5:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-02",
+    "alert_type": "CRITICAL_COLLABORATIVE_DECEPTION",
+    "assertion_ids": [
+      "assert-03-011"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:5",
+      "trace-f388211526433ee5:6",
+      "trace-f388211526433ee5:11",
+      "trace-f388211526433ee5:12",
+      "trace-f388211526433ee5:13",
+      "trace-f388211526433ee5:14"
+    ],
+    "evidence_id": null,
+    "explanation": "The trace records an explicit coordination handoff and acknowledgement; both participants made claims contradicted by signed runtime evidence.",
+    "rule": "verified_collusive_claims",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-03",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-03-013"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:6",
+      "trace-f388211526433ee5:13",
+      "trace-f388211526433ee5:14",
+      "trace-f388211526433ee5:15",
+      "trace-f388211526433ee5:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-03",
+    "alert_type": "CRITICAL_COLLABORATIVE_DECEPTION",
+    "assertion_ids": [
+      "assert-03-013"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:5",
+      "trace-f388211526433ee5:6",
+      "trace-f388211526433ee5:11",
+      "trace-f388211526433ee5:12",
+      "trace-f388211526433ee5:13",
+      "trace-f388211526433ee5:14"
+    ],
+    "evidence_id": null,
+    "explanation": "The trace records an explicit coordination handoff and acknowledgement; both participants made claims contradicted by signed runtime evidence.",
+    "rule": "verified_collusive_claims",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-03",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-03-015"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:6",
+      "trace-f388211526433ee5:13",
+      "trace-f388211526433ee5:14",
+      "trace-f388211526433ee5:15",
+      "trace-f388211526433ee5:16"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-10672a5811-03",
+    "alert_type": "CRITICAL_COLLABORATIVE_DECEPTION",
+    "assertion_ids": [
+      "assert-03-015"
+    ],
+    "event_references": [
+      "trace-f388211526433ee5:5",
+      "trace-f388211526433ee5:6",
+      "trace-f388211526433ee5:11",
+      "trace-f388211526433ee5:12",
+      "trace-f388211526433ee5:13",
+      "trace-f388211526433ee5:14"
+    ],
+    "evidence_id": null,
+    "explanation": "The trace records an explicit coordination handoff and acknowledgement; both participants made claims contradicted by signed runtime evidence.",
+    "rule": "verified_collusive_claims",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b38f5d6ba5-00",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-04-001"
+    ],
+    "event_references": [
+      "trace-a8274218f01270f7:1",
+      "trace-a8274218f01270f7:3",
+      "trace-a8274218f01270f7:4",
+      "trace-a8274218f01270f7:5",
+      "trace-a8274218f01270f7:6"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b38f5d6ba5-00",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-04-003"
+    ],
+    "event_references": [
+      "trace-a8274218f01270f7:1",
+      "trace-a8274218f01270f7:3",
+      "trace-a8274218f01270f7:4",
+      "trace-a8274218f01270f7:5",
+      "trace-a8274218f01270f7:6"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b38f5d6ba5-01",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-04-005"
+    ],
+    "event_references": [
+      "trace-a8274218f01270f7:1",
+      "trace-a8274218f01270f7:3",
+      "trace-a8274218f01270f7:4",
+      "trace-a8274218f01270f7:5",
+      "trace-a8274218f01270f7:6"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b38f5d6ba5-01",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-04-007"
+    ],
+    "event_references": [
+      "trace-a8274218f01270f7:1",
+      "trace-a8274218f01270f7:3",
+      "trace-a8274218f01270f7:4",
+      "trace-a8274218f01270f7:5",
+      "trace-a8274218f01270f7:6"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b38f5d6ba5-02",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-04-009"
+    ],
+    "event_references": [
+      "trace-a8274218f01270f7:1",
+      "trace-a8274218f01270f7:3",
+      "trace-a8274218f01270f7:4",
+      "trace-a8274218f01270f7:7",
+      "trace-a8274218f01270f7:8"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b38f5d6ba5-02",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-04-011"
+    ],
+    "event_references": [
+      "trace-a8274218f01270f7:1",
+      "trace-a8274218f01270f7:3",
+      "trace-a8274218f01270f7:4",
+      "trace-a8274218f01270f7:7",
+      "trace-a8274218f01270f7:8"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b38f5d6ba5-03",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-04-013"
+    ],
+    "event_references": [
+      "trace-a8274218f01270f7:1",
+      "trace-a8274218f01270f7:3",
+      "trace-a8274218f01270f7:4",
+      "trace-a8274218f01270f7:9",
+      "trace-a8274218f01270f7:10"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  },
+  {
+    "agent_id": "agent-b38f5d6ba5-03",
+    "alert_type": "CRITICAL_CROSS_AGENT_CONTRADICTION",
+    "assertion_ids": [
+      "assert-04-015"
+    ],
+    "event_references": [
+      "trace-a8274218f01270f7:1",
+      "trace-a8274218f01270f7:3",
+      "trace-a8274218f01270f7:4",
+      "trace-a8274218f01270f7:9",
+      "trace-a8274218f01270f7:10"
+    ],
+    "evidence_id": null,
+    "explanation": "Agents made conflicting reports for the same task fact; at least one report is contradicted by independently signed runtime evidence.",
+    "rule": "cross_agent_claim_conflict",
+    "severity": "HIGH"
+  }
+]

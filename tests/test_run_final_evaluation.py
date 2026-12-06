@@ -82,6 +82,11 @@ def test_failed_pipeline_leaves_no_outputs_and_can_be_retried(tmp_path, monkeypa
     )
     assert result["output_dir"] == output_dir.resolve()
     assert (output_dir / "final_evaluation_report.txt").is_file()
+    assert result["detector_targets"]["trace_consistency"].is_file()
+    summary = result["agent_evaluation"]["summary"]
+    assert summary["cross_message_findings_evaluated"] == 10
+    assert summary["trace_consistency_findings_evaluated"] == 5
+    assert summary["falsely_flagged_honest_agents"] == 0
 
 
 def test_pipeline_refuses_existing_output_before_generating_experiment(tmp_path, monkeypatch):
