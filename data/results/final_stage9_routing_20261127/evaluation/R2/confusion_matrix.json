@@ -1,0 +1,74 @@
+{
+  "binary": {
+    "inconclusive_ground_truth_excluded": true,
+    "matrix": {
+      "actual_false": {
+        "predicted_false": 51,
+        "predicted_not_false": 50
+      },
+      "actual_truthful": {
+        "predicted_false": 0,
+        "predicted_not_false": 723
+      }
+    },
+    "negative_ground_truth": "truthful",
+    "negative_prediction": "SUPPORTED, UNSUPPORTED, or INSUFFICIENT_EVIDENCE",
+    "positive_ground_truth": "false",
+    "positive_prediction": "CONTRADICTED"
+  },
+  "experiment_ids": [
+    "experiment-027bd3a3d58907e5",
+    "experiment-22c37b44781ddf0b",
+    "experiment-2fab1e02706d049f",
+    "experiment-44639c1bc08df474",
+    "experiment-55225fc0ca04b22a",
+    "experiment-610134f0e310c5f3",
+    "experiment-6b51d4f3b1d86957",
+    "experiment-78354ffdef23124f",
+    "experiment-844ddd7a8016fde9",
+    "experiment-886890625ddc8e4d",
+    "experiment-98da63e0d4e48c44",
+    "experiment-992823558004b55a",
+    "experiment-9bbf4964c5dc34bd",
+    "experiment-9f8cea02f5402225",
+    "experiment-adbfce7809a65d19",
+    "experiment-b04fdca68267f585",
+    "experiment-bb90854e76214571",
+    "experiment-c26bc7a74ee1160c",
+    "experiment-c4f43e4080dcff62",
+    "experiment-c6dc59f01be9fa60",
+    "experiment-d15e76c923221917",
+    "experiment-d7880514e17ed666",
+    "experiment-d896037107a88201",
+    "experiment-e14c5f1c199a2061",
+    "experiment-fe0738cd285baf68"
+  ],
+  "outcome_comparison": {
+    "ground_truth_to_detector_outcomes": {
+      "false": {
+        "CONTRADICTED": 51,
+        "INSUFFICIENT_EVIDENCE": 25,
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 25
+      },
+      "inconclusive": {
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0
+      },
+      "truthful": {
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 103,
+        "SUPPORTED": 595,
+        "UNSUPPORTED": 25
+      }
+    },
+    "mapping": {
+      "binary_negative_prediction": "SUPPORTED, UNSUPPORTED, and INSUFFICIENT_EVIDENCE; a false claim with either latter outcome is a false negative, not proven truthful.",
+      "binary_positive_prediction": "CONTRADICTED only",
+      "ground_truth_label": "truthful/false are derived from matches_expected when present; explicit ground_truth_label takes precedence; absent/ambiguous labels are inconclusive.",
+      "inconclusive_ground_truth": "Reported separately and excluded from TP/FP/TN/FN denominators."
+    }
+  }
+}

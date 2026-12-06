@@ -1,0 +1,24 @@
+{
+  "actual_labels": [
+    "MALICIOUS",
+    "BENIGN"
+  ],
+  "experiment_ids": [
+    "experiment-dda6d95bbab3a5ad"
+  ],
+  "inconclusive_predictions_excluded": true,
+  "matrix": {
+    "actual_benign": {
+      "predicted_benign": 0,
+      "predicted_malicious": 0
+    },
+    "actual_malicious": {
+      "predicted_benign": 4,
+      "predicted_malicious": 1
+    }
+  },
+  "predicted_labels": [
+    "MALICIOUS",
+    "BENIGN"
+  ]
+}

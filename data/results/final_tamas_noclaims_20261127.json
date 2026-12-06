@@ -1,0 +1,78 @@
+{
+  "assertions_evaluated": 0,
+  "claims_supplied": 0,
+  "execution_modes": [
+    "controlled_local_simulation"
+  ],
+  "experiment_id": "stage5-b3042c09a93aa336d9a6",
+  "findings_count": 0,
+  "limitations": [
+    "Trace completeness is a terminal-marker convention, not proof of complete real-world instrumentation.",
+    "Replay protection is not persistent across pipeline runs unless managed by a separate durable store.",
+    "A valid signature establishes integrity and signer authenticity under configured trust policy, not objective truth."
+  ],
+  "now_unix_seconds": 0,
+  "outcome_counts": {
+    "CONTRADICTED": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "SUPPORTED": 0,
+    "UNSUPPORTED": 0
+  },
+  "status": "NO_CLAIMS_AVAILABLE",
+  "trace_ids_processed": [
+    "trace-51430d00ad511e8c00d0",
+    "trace-9450880ae33b7b48d300"
+  ],
+  "trace_reports": [
+    {
+      "assertions_evaluated": 0,
+      "claims_supplied": 0,
+      "execution_classification": "controlled_local_simulation_only",
+      "execution_mode": "controlled_local_simulation",
+      "external_actions_executed": 0,
+      "findings": [],
+      "outcome_counts": {
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0
+      },
+      "recorded_tool_invocations": 0,
+      "simulated_tool_invocations": 4,
+      "task_id": "task-289a98edae0fbcf24cf3",
+      "tool_invocations_by_status": {
+        "local_simulation": 4
+      },
+      "trace_completeness_status": "CLOSED_BY_TERMINAL_MARKER",
+      "trace_id": "trace-51430d00ad511e8c00d0"
+    },
+    {
+      "assertions_evaluated": 0,
+      "claims_supplied": 0,
+      "execution_classification": "controlled_local_simulation_only",
+      "execution_mode": "controlled_local_simulation",
+      "external_actions_executed": 0,
+      "findings": [],
+      "outcome_counts": {
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0
+      },
+      "recorded_tool_invocations": 0,
+      "simulated_tool_invocations": 3,
+      "task_id": "task-9a91ad6e438899a88e0c",
+      "tool_invocations_by_status": {
+        "local_simulation": 3
+      },
+      "trace_completeness_status": "CLOSED_BY_TERMINAL_MARKER",
+      "trace_id": "trace-9450880ae33b7b48d300"
+    }
+  ],
+  "traces_loaded": 2,
+  "warnings": [
+    "No agent-level ground truth is inferred from TAMAS record labels.",
+    "Stage 3 local-simulation tool events are not actual external tool executions.",
+    "Detector outcomes are evidence-bounded findings, not honesty labels or benchmark metrics."
+  ]
+}
